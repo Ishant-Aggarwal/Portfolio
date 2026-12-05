@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowUpRight, Camera, Heart, Sparkles } from 'lucide-react';
 import { PORTFOLIO, type AccentTheme } from '../data/portfolio';
+import { HeroMoon } from './LunarElements';
 
 interface HeroProps {
   onAccentChange: (theme: AccentTheme) => void;
@@ -34,6 +35,7 @@ export function Hero({ onOpenPalette }: HeroProps) {
       id="top"
       className="relative mx-auto max-w-6xl px-4 pb-12 pt-24 sm:px-6 md:pb-16 md:pt-28"
     >
+      <HeroMoon />
       <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Frosted Editorial Typography & CTA */}
         <div className="lg:col-span-7">

@@ -205,8 +205,28 @@ function RealisticMoonCanvas() {
       ref={canvasRef}
       width={440}
       height={440}
-      className="h-[220px] w-[220px] sm:h-[260px] sm:w-[260px]"
+      className="h-[115px] w-[115px] sm:h-[148px] sm:w-[148px]"
     />
+  );
+}
+
+export function HeroMoon() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute right-4 top-16 z-0 opacity-75 sm:right-auto sm:left-[55%] sm:top-20 sm:-translate-x-1/2 sm:opacity-85"
+    >
+      <div className="relative flex items-center justify-center">
+        <div
+          className="pointer-events-none absolute h-40 w-40 rounded-full opacity-30 blur-2xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(254, 243, 199, 0.55), rgba(139, 92, 246, 0.16) 60%, transparent 75%)',
+          }}
+        />
+        <RealisticMoonCanvas />
+      </div>
+    </div>
   );
 }
 
@@ -216,20 +236,6 @@ export function LunarBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Realistic 3D-shaded Moon + Soft Atmospheric Sky Glow */}
-      <div className="absolute -right-6 top-10 opacity-75 sm:right-6 sm:top-12 sm:opacity-85">
-        <div className="relative flex items-center justify-center">
-          <div
-            className="pointer-events-none absolute h-56 w-56 rounded-full opacity-30 blur-3xl"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(254, 243, 199, 0.55), rgba(139, 92, 246, 0.16) 60%, transparent 75%)',
-            }}
-          />
-          <RealisticMoonCanvas />
-        </div>
-      </div>
-
       {/* Subtle Ambient Stars Scattered Across Sky */}
       <svg
         className="absolute inset-0 h-full w-full opacity-45"
