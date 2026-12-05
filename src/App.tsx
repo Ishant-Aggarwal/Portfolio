@@ -13,10 +13,9 @@ import { ProjectModal } from './components/ProjectModal';
 import { CommandPalette } from './components/CommandPalette';
 
 export function App() {
-  const [accent, setAccent] = useState<AccentTheme>('lime');
+  const [accent, setAccent] = useState<AccentTheme>('terracotta');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [pointer, setPointer] = useState({ x: 50, y: 20 });
 
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
@@ -33,45 +32,51 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  useEffect(() => {
-    const onPointerMove = (e: PointerEvent) => {
-      const x = Math.round((e.clientX / window.innerWidth) * 100);
-      const y = Math.round((e.clientY / window.innerHeight) * 100);
-      setPointer({ x, y });
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onPointerMove);
-  }, []);
-
   return (
-    <div className="bg-architect-grid relative min-h-screen text-zinc-100">
-      {/* Ambient interactive background glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500"
-        style={{
-          background: `radial-gradient(680px circle at ${pointer.x}% ${pointer.y}%, rgb(var(--accent-rgb) / 0.08), transparent 60%)`,
-        }}
-      />
-
+    <div className="relative min-h-screen bg-[#f6f4ef] text-zinc-900">
       <Navbar
         accent={accent}
         onAccentChange={setAccent}
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      <main className="relative z-10">
-        <Hero onAccentChange={setAccent} onOpenPalette={() => setPaletteOpen(true)} />
+      <main>
+        {/* Light Editorial Hero with Dark Visual Moodboard */}
+        <div className="bg-paper-studio">
+          <Hero onAccentChange={setAccent} onOpenPalette={() => setPaletteOpen(true)} />
+        </div>
+
+        {/* Dark Marquee Strip */}
         <TechMarquee />
-        <ProjectsSection onSelectProject={setSelectedProject} />
-        <PhotographySection />
-        <CapabilitiesSection />
-        <ExperienceSection />
-        <ContactSection />
+
+        {/* Light Editorial Projects Band */}
+        <div className="bg-paper-studio">
+          <ProjectsSection onSelectProject={setSelectedProject} />
+        </div>
+
+        {/* Darkroom Photography Band */}
+        <div className="bg-darkroom-studio text-white">
+          <PhotographySection />
+        </div>
+
+        {/* Warm Stone Light Capabilities Bento Band */}
+        <div className="bg-[#efece4]">
+          <CapabilitiesSection />
+        </div>
+
+        {/* Dark Education & Leadership Band */}
+        <div className="bg-[#0d0f16] text-white">
+          <ExperienceSection />
+        </div>
+
+        {/* Light Studio Contact Band with Two-Tone Split Card */}
+        <div className="bg-paper-studio">
+          <ContactSection />
+        </div>
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 bg-[#06070b]/90">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-400 sm:flex-row sm:px-6">
+      <footer className="border-t border-white/10 bg-[#0b0d13] text-zinc-400">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs sm:flex-row sm:px-6">
           <p className="font-mono">
             © {new Date().getFullYear()} {PORTFOLIO.profile.name} · Engineering &amp; Visuals (
             {PORTFOLIO.profile.instaHandle})

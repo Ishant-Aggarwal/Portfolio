@@ -6,7 +6,7 @@
  * coursework, skills, and contact information across the entire website.
  */
 
-export type AccentTheme = 'lime' | 'cyan' | 'violet' | 'ember';
+export type AccentTheme = 'terracotta' | 'cobalt' | 'emerald' | 'amber';
 
 export type ProjectCategory = 'Systems & Product' | 'Game Dev' | 'Algorithms & DSA';
 
@@ -48,7 +48,7 @@ export interface PhotoItem {
   instagramUrl: string;
   likes: number;
   comments: number;
-  collection: 'recent' | 'top';
+  collection: 'curated' | 'recent' | 'top';
   tags: string[];
 }
 
@@ -80,7 +80,7 @@ export const PORTFOLIO = {
     instaHandle: '@picsbyishant',
     instaUrl: 'https://www.instagram.com/picsbyishant/',
     instaFollowers: '1,636',
-    instaBio: "APS'24 · USAR AI-DS '29 · Travel, Campus & Street Frames",
+    instaBio: "APS'24 · USAR AI-DS '29 · Travel, Architecture & Nature Frames",
     location: 'New Delhi, India',
     availability: 'Open to Software & AI/DS Internships',
     email: 'ishantaqua123@gmail.com',
@@ -104,10 +104,10 @@ export const PORTFOLIO = {
     headlinePrefix: 'Designing',
     headlineHighlight: 'thoughtful',
     headlineSuffix: 'AI, software & visuals.',
-    bio: 'Second-year B.Tech AI & Data Science student at USAR, GGSIPU (CGPA: 9.68/10). Bridging analytical engineering in C/C++, DSA, and Unity with a creative eye for design and visual storytelling at @picsbyishant.',
+    bio: 'Second-year B.Tech AI & Data Science student at USAR, GGSIPU (CGPA: 9.68/10). Bridging analytical engineering in C/C++, DSA, and Unity with visual design and travel photography at @picsbyishant.',
     stats: [
       { value: '9.68/10', label: 'Current CGPA (B.Tech AI & DS)' },
-      { value: '1,636', label: 'Community on @picsbyishant' },
+      { value: '1,636', label: 'Followers on @picsbyishant' },
       { value: 'C / C++', label: 'DSA, Unity & AI Fundamentals' },
     ],
     socials: [
@@ -154,94 +154,87 @@ export const PORTFOLIO = {
 
   photography: [
     {
-      id: 'triund-trek',
-      title: 'Triund Trek — Chasing Clouds',
-      location: 'Himachal Pradesh',
-      date: 'Jul 15, 2026',
-      caption: 'One step at a time, chasing clouds and mountain views. The Triund trek begins.',
-      image: '/photography/triund-trek.jpg',
-      instagramUrl: 'https://www.instagram.com/picsbyishant/p/Daz5ouKEbKa/',
-      likes: 303,
-      comments: 5,
-      collection: 'top',
-      tags: ['Most Liked #1', 'Mountains', 'Travel'],
+      id: 'dubai-dhow-cruise',
+      title: 'Dubai Dhow Cruise — Skyline Reflections',
+      location: 'Dhow Cruise, Dubai',
+      date: 'Mar 22, 2026',
+      caption:
+        'Sailing through glittering waters with city lights dancing around on a calm Dubai night.',
+      image: '/photography/dubai-dhow-cruise.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DWLpCe4keOf/',
+      likes: 143,
+      comments: 3,
+      collection: 'curated',
+      tags: ['Dhow Cruise', 'Nightscape', 'Most Liked #2'],
+    },
+    {
+      id: 'burj-khalifa',
+      title: 'Burj Khalifa — Downtown Dubai',
+      location: 'Downtown Dubai, UAE',
+      date: 'Mar 5, 2026',
+      caption:
+        'Standing beneath the Burj Khalifa at golden twilight — where every corner feels larger than life.',
+      image: '/photography/burj-khalifa.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DVgO9cyEd9N/',
+      likes: 255,
+      comments: 16,
+      collection: 'curated',
+      tags: ['Burj Khalifa', 'Most Liked #1', 'Architecture'],
+    },
+    {
+      id: 'dubai-desert',
+      title: 'Dubai Desert Safari — Golden Dunes',
+      location: 'Dubai Desert, UAE',
+      date: 'Feb 4, 2026',
+      caption:
+        'Dunes, crisp horizon lines, and golden desert light — capturing the stillness of the UAE sands.',
+      image: '/photography/dubai-desert.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DUWNSpKkgQA/',
+      likes: 69,
+      comments: 7,
+      collection: 'curated',
+      tags: ['Desert Safari', 'Landscape', 'Travel'],
+    },
+    {
+      id: 'mukteshwar-sunflower',
+      title: 'Mukteshwar in Bloom — Sun & Petals',
+      location: 'Mukteshwar, Uttarakhand',
+      date: 'Jun 11, 2025',
+      caption:
+        'Mukteshwar in bloom — a golden sunflower catching soft mountain light above the valley.',
+      image: '/photography/mukteshwar-sunflower.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DKwep4cR3zY/',
+      likes: 11,
+      comments: 0,
+      collection: 'curated',
+      tags: ['Mukteshwar in Bloom', 'Flora', 'Hills'],
     },
     {
       id: 'dubai-mall',
-      title: 'Burj & Downtown Skyline',
+      title: 'Burj Spire & Twilight Palms',
       location: 'Dubai Mall, UAE',
       date: 'Mar 5, 2026',
-      caption: 'Lost in the lights and skyline of Downtown Dubai — where every corner feels larger than life.',
+      caption:
+        'Warm palm lights framing the Burj Khalifa against the deep evening dusk of Downtown Dubai.',
       image: '/photography/dubai-mall.jpg',
       instagramUrl: 'https://www.instagram.com/picsbyishant/p/DVgO9cyEd9N/',
       likes: 255,
       comments: 16,
       collection: 'top',
-      tags: ['Most Liked #2', 'Nightscape', 'Architecture'],
-    },
-    {
-      id: 'mihima-diwali',
-      title: 'Mihima 2026 — Diwali Night',
-      location: 'USAR, GGSIPU',
-      date: 'Nov 8, 2026',
-      caption: 'A little sparkle, laughter, and festive memories from Mihima 2026 Diwali celebrations.',
-      image: '/photography/mihima-diwali-2026.jpg',
-      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DfesmuuH5QL/',
-      likes: 99,
-      comments: 10,
-      collection: 'recent',
-      tags: ['Latest Post', 'Campus', 'Festive'],
-    },
-    {
-      id: 'garba-26',
-      title: "Garba '26 — Rhythm & Lights",
-      location: 'New Delhi',
-      date: 'Oct 27, 2026',
-      caption: 'One night, a thousand colours, and memories for a lifetime at Garba ’26.',
-      image: '/photography/garba-night-2026.jpg',
-      instagramUrl: 'https://www.instagram.com/picsbyishant/p/De_-rE5Hx7T/',
-      likes: 129,
-      comments: 25,
-      collection: 'recent',
-      tags: ['Most Discussed', 'Recent', 'Culture'],
-    },
-    {
-      id: 'dhow-cruise',
-      title: 'Dhow Cruise — Glittering Waters',
-      location: 'Dubai Marina, UAE',
-      date: 'Mar 22, 2026',
-      caption: 'Sailing through glittering waters with city lights dancing around on a calm Dubai night.',
-      image: '/photography/dubai-dhow-cruise.jpg',
-      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DWLpCe4keOf/',
-      likes: 143,
-      comments: 3,
-      collection: 'top',
-      tags: ['Most Liked #3', 'Night', 'Travel'],
-    },
-    {
-      id: 'naddi-dharamshala',
-      title: 'Naddi — Where Mountains Meet Sky',
-      location: 'Dharamshala, Himachal',
-      date: 'Jul 5, 2026',
-      caption: 'Day 1: Naddi, Dharamshala. Found peace where the mountains meet the sky.',
-      image: '/photography/naddi-dharamshala.jpg',
-      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DaZ93BuEVyt/',
-      likes: 136,
-      comments: 8,
-      collection: 'recent',
-      tags: ['Recent', 'Landscape', 'Himachal'],
+      tags: ['Most Liked #1', 'Burj Khalifa', 'Night'],
     },
     {
       id: 'museum-future',
       title: 'Museum of the Future',
       location: 'Dubai, UAE',
       date: 'Mar 17, 2026',
-      caption: 'Stepping into tomorrow before the world catches up — architecture, innovation, and calligraphy.',
+      caption:
+        'Stepping into tomorrow — steel geometry and Arabic calligraphy set against a clear Dubai sky.',
       image: '/photography/museum-of-future.jpg',
       instagramUrl: 'https://www.instagram.com/picsbyishant/p/DV-4Jw1keoF/',
       likes: 133,
       comments: 8,
-      collection: 'top',
+      collection: 'recent',
       tags: ['Architecture', 'Design', 'Dubai'],
     },
     {
@@ -249,13 +242,28 @@ export const PORTFOLIO = {
       title: 'Dubai Frame — Golden Views',
       location: 'Zabeel Park, Dubai',
       date: 'Mar 14, 2026',
-      caption: 'Standing between old Dubai and new Dubai at the iconic Dubai Frame.',
+      caption:
+        'Standing between old Dubai and new Dubai at the iconic golden Dubai Frame.',
       image: '/photography/dubai-frame.jpg',
       instagramUrl: 'https://www.instagram.com/picsbyishant/p/DV3DEiGkZVd/',
       likes: 112,
       comments: 10,
       collection: 'recent',
-      tags: ['Golden Hour', 'Geometry', 'Dubai'],
+      tags: ['Geometry', 'Skyline', 'Dubai'],
+    },
+    {
+      id: 'mukteshwar-bloom',
+      title: 'Mukteshwar in Bloom — Fuchsia',
+      location: 'Omaya Vista, Mukteshwar',
+      date: 'Jun 11, 2025',
+      caption:
+        'Vibrant hanging fuchsia blossoms framed in morning light during the Mukteshwar hills stay.',
+      image: '/photography/mukteshwar-bloom.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DKwep4cR3zY/',
+      likes: 11,
+      comments: 0,
+      collection: 'recent',
+      tags: ['Mukteshwar in Bloom', 'Macro', 'Nature'],
     },
   ] satisfies PhotoItem[],
 
@@ -272,8 +280,8 @@ export const PORTFOLIO = {
       stack: ['System Design', 'Workflow Planning', 'Interface Design', 'Team Collaboration'],
       repoUrl: 'https://github.com/Ishant-Aggarwal',
       visualTheme: {
-        primary: '#a3e635',
-        secondary: '#22d3ee',
+        primary: '#d9532f',
+        secondary: '#2563eb',
         pattern: 'nodes',
       },
       caseStudy: {
@@ -317,8 +325,8 @@ export function getActiveFleetSummary(fleet: VehicleTelemetry[]) {
       stack: ['Unity', '2D Physics', 'State Switching', 'Game Balancing', 'Visual Assets'],
       repoUrl: 'https://github.com/Ishant-Aggarwal',
       visualTheme: {
-        primary: '#22d3ee',
-        secondary: '#a78bfa',
+        primary: '#059669',
+        secondary: '#2563eb',
         pattern: 'waves',
       },
       caseStudy: {
@@ -358,8 +366,8 @@ public void ToggleQuantumState() {
       stack: ['C', 'C++', 'Trees & Graphs', 'Hashing', 'Sorting & Searching'],
       repoUrl: 'https://github.com/Ishant-Aggarwal',
       visualTheme: {
-        primary: '#a78bfa',
-        secondary: '#a3e635',
+        primary: '#d97706',
+        secondary: '#d9532f',
         pattern: 'terminal',
       },
       caseStudy: {

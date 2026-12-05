@@ -67,10 +67,10 @@ export function CommandPalette({
 
     const themeActions: PaletteAction[] = (
       [
-        ['lime', 'Electric Lime'],
-        ['cyan', 'Cyber Cyan'],
-        ['violet', 'Hyper Violet'],
-        ['ember', 'Solar Ember'],
+        ['terracotta', 'Terracotta'],
+        ['cobalt', 'Cobalt Blue'],
+        ['emerald', 'Botanical Green'],
+        ['amber', 'Desert Gold'],
       ] as [AccentTheme, string][]
     ).map(([themeId, label]) => ({
       id: `theme-${themeId}`,

@@ -3,52 +3,61 @@
 @tailwind utilities;
 
 :root {
-  --accent: #a3e635;
-  --accent-rgb: 163 230 53;
-  --accent-contrast: #09090b;
-  --bg-canvas: #07070b;
-  --bg-surface: #0e1017;
-  --bg-elevated: #141722;
+  --accent: #d9532f;
+  --accent-rgb: 217 83 47;
+  --accent-contrast: #ffffff;
+  --paper: #f6f4ef;
+  --paper-soft: #eeebe3;
+  --ink: #0c0e14;
+  --ink-surface: #131620;
 }
 
-[data-accent="cyan"] {
-  --accent: #22d3ee;
-  --accent-rgb: 34 211 238;
-  --accent-contrast: #06131a;
+[data-accent="cobalt"] {
+  --accent: #2563eb;
+  --accent-rgb: 37 99 235;
+  --accent-contrast: #ffffff;
 }
 
-[data-accent="violet"] {
-  --accent: #a78bfa;
-  --accent-rgb: 167 139 250;
-  --accent-contrast: #0d081a;
+[data-accent="emerald"] {
+  --accent: #059669;
+  --accent-rgb: 5 150 105;
+  --accent-contrast: #ffffff;
 }
 
-[data-accent="ember"] {
-  --accent: #fb923c;
-  --accent-rgb: 251 146 60;
-  --accent-contrast: #1a0b04;
+[data-accent="amber"] {
+  --accent: #d97706;
+  --accent-rgb: 217 119 6;
+  --accent-contrast: #ffffff;
 }
 
 html {
-  background-color: var(--bg-canvas);
-  color: #f4f4f5;
+  background-color: var(--paper);
+  color: #111318;
   font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
 }
 
 body {
   overflow-x: hidden;
-  background-color: var(--bg-canvas);
+  background-color: var(--paper);
 }
 
-/* Soft editorial dot matrix */
-.bg-architect-grid {
+/* Creative editorial textures for Light and Dark bands */
+.bg-paper-studio {
+  background-color: var(--paper);
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    radial-gradient(rgba(17, 19, 24, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-darkroom-studio {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-/* Accent helpers bound to CSS variables */
+/* Accent helpers */
 .text-accent {
   color: var(--accent);
 }
@@ -60,10 +69,10 @@ body {
   border-color: rgb(var(--accent-rgb) / 0.45);
 }
 .bg-accent-soft {
-  background-color: rgb(var(--accent-rgb) / 0.1);
+  background-color: rgb(var(--accent-rgb) / 0.12);
 }
 .shadow-accent-glow {
-  box-shadow: 0 0 36px -8px rgb(var(--accent-rgb) / 0.45);
+  box-shadow: 0 14px 36px -10px rgb(var(--accent-rgb) / 0.48);
 }
 
 /* Marquee animation */
@@ -128,14 +137,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07070b;
+  background: #e9e5dc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232634;
+  background: #b8b2a4;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4055;
+  background: #8c8577;
 }
