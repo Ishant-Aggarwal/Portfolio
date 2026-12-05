@@ -3,13 +3,13 @@ import { Moon, Sparkles, X } from 'lucide-react';
 
 type CatMood = 'awake' | 'happy' | 'play' | 'nap';
 type RoamPhase = 'idle' | 'going' | 'acting' | 'returning';
-type SpotAction = 'pounce' | 'hearts' | 'inspect' | 'spark';
+type SpotAction = 'pounce' | 'hearts' | 'inspect' | 'spark' | 'moon';
 
 interface TrailEffect {
   id: number;
   x: number;
   y: number;
-  kind: 'paw' | 'spark' | 'dust';
+  kind: 'paw' | 'spark' | 'dust' | 'moon';
 }
 
 const PET_QUIPS = [
@@ -25,9 +25,10 @@ const ACTION_QUIPS: Record<SpotAction, string[]> = {
   hearts: ['purr~ nice spot! ♡', 'love this spot! ♥'],
   inspect: ["ooh, what's here? 👀", 'sniff sniff... neat! 🐾'],
   spark: ['boop! ✨', 'caught the hue! 🎨'],
+  moon: ['moonbeams unlocked! 🌙✨'],
 };
 
-const ACTIONS: SpotAction[] = ['pounce', 'hearts', 'inspect', 'spark'];
+const NORMAL_ACTIONS: Exclude<SpotAction, 'moon'>[] = ['pounce', 'hearts', 'inspect', 'spark'];
 const CAT_WIDTH = 102;
 const CAT_HEIGHT = 98;
 
@@ -54,6 +55,7 @@ export function InteractiveCat() {
   const posRef = useRef(pos);
   const targetRef = useRef(pos);
   const phaseRef = useRef<RoamPhase>('idle');
+  const currentActionRef = useRef<SpotAction>('pounce');
   const lastDustTime = useRef(0);
 
   const [phase, setPhase] = useState<RoamPhase>('idle');
@@ -94,9 +96,14 @@ export function InteractiveCat() {
     }
   };
 
-  const spawnTrail = (x: number, y: number, kind: 'paw' | 'spark' | 'dust', ttl = 1800) => {
+  const spawnTrail = (
+    x: number,
+    y: number,
+    kind: 'paw' | 'spark' | 'dust' | 'moon',
+    ttl = 1800
+  ) => {
     const id = trailId.current++;
-    setTrails((prev) => [...prev.slice(-10), { id, x, y, kind }]);
+    setTrails((prev) => [...prev.slice(-14), { id, x, y, kind }]);
     window.setTimeout(() => {
       setTrails((prev) => prev.filter((m) => m.id !== id));
     }, ttl);
@@ -160,32 +167,54 @@ export function InteractiveCat() {
     return () => window.removeEventListener('pointermove', onPointerMove);
   }, [mood]);
 
-  // Listen to page clicks: cat runs over, animates an action, and returns cleanly home
+  // Listen to page clicks: cat runs over (or leaps to the Moon if clicked!) and returns home
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
       if (minimized || mood === 'nap') return;
       const el = e.target as HTMLElement | null;
       if (el?.closest('[data-cat-ui="true"]')) return;
 
-      const clickX = e.clientX;
-      const clickY = e.clientY;
-      const clampedX = Math.min(Math.max(16, clickX - CAT_WIDTH / 2), window.innerWidth - CAT_WIDTH - 16);
-      const clampedY = Math.min(Math.max(84, clickY - CAT_HEIGHT * 0.72), window.innerHeight - CAT_HEIGHT - 24);
+      const moonEl = el?.closest('[data-moon-target="true"]') ?? document.getElementById('hero-moon');
+      let hitMoon = Boolean(el?.closest('[data-moon-target="true"]'));
+      let destX = Math.min(
+        Math.max(16, e.clientX - CAT_WIDTH / 2),
+        window.innerWidth - CAT_WIDTH - 16
+      );
+      let destY = Math.min(
+        Math.max(84, e.clientY - CAT_HEIGHT * 0.72),
+        window.innerHeight - CAT_HEIGHT - 24
+      );
+
+      if (moonEl) {
+        const mr = moonEl.getBoundingClientRect();
+        const mcx = mr.left + mr.width / 2;
+        const mcy = mr.top + mr.height / 2;
+        if (Math.hypot(e.clientX - mcx, e.clientY - mcy) <= mr.width * 0.44) {
+          hitMoon = true;
+        }
+        if (hitMoon) {
+          destX = Math.round(mcx - CAT_WIDTH / 2);
+          destY = Math.round(mcy - CAT_HEIGHT * 0.56);
+        }
+      }
 
       if (actTimeout.current) {
         clearTimeout(actTimeout.current);
         actTimeout.current = null;
       }
 
-      const nextAction = ACTIONS[actionIndex.current % ACTIONS.length];
-      actionIndex.current += 1;
+      const nextAction: SpotAction = hitMoon
+        ? 'moon'
+        : NORMAL_ACTIONS[actionIndex.current++ % NORMAL_ACTIONS.length];
+
+      currentActionRef.current = nextAction;
       setSpotAction(nextAction);
 
-      targetRef.current = { x: clampedX, y: clampedY };
+      targetRef.current = { x: destX, y: destY };
       phaseRef.current = 'going';
       setPhase('going');
-      setFacing(clampedX < posRef.current.x ? -1 : 1);
-      showQuip('omw! 🐾', 1400);
+      setFacing(destX < posRef.current.x ? -1 : 1);
+      showQuip(hitMoon ? 'to the moon! 🌙' : 'omw! 🐾', 1600);
     };
 
     window.addEventListener('click', onDocumentClick);
@@ -207,11 +236,16 @@ export function InteractiveCat() {
         const dx = dest.x - posRef.current.x;
         const dy = dest.y - posRef.current.y;
         const dist = Math.hypot(dx, dy);
-        const speed = 540;
+        const speed = currentActionRef.current === 'moon' ? 620 : 540;
 
-        if (now - lastDustTime.current > 140 && dist > 30) {
+        if (now - lastDustTime.current > 130 && dist > 30) {
           lastDustTime.current = now;
-          spawnTrail(posRef.current.x + 50, posRef.current.y + 88, 'dust', 550);
+          spawnTrail(
+            posRef.current.x + 50,
+            posRef.current.y + 84,
+            currentActionRef.current === 'moon' ? 'spark' : 'dust',
+            600
+          );
         }
 
         if (dist <= 6) {
@@ -222,11 +256,25 @@ export function InteractiveCat() {
             phaseRef.current = 'acting';
             setPhase('acting');
 
-            const act = ACTIONS[(actionIndex.current - 1 + ACTIONS.length) % ACTIONS.length];
+            const act = currentActionRef.current;
             const options = ACTION_QUIPS[act];
-            showQuip(options[Math.floor(Math.random() * options.length)], 1500);
+            showQuip(options[Math.floor(Math.random() * options.length)], act === 'moon' ? 2400 : 1500);
 
-            if (act === 'hearts') {
+            if (act === 'moon') {
+              window.dispatchEvent(new CustomEvent('lunar-cat-magic'));
+              spawnHearts(3);
+              for (let i = 0; i < 6; i++) {
+                window.setTimeout(() => {
+                  const angle = (Math.PI * 2 * i) / 6;
+                  spawnTrail(
+                    dest.x + 51 + Math.cos(angle) * 52,
+                    dest.y + 46 + Math.sin(angle) * 44,
+                    i % 2 === 0 ? 'moon' : 'spark',
+                    1500
+                  );
+                }, i * 140);
+              }
+            } else if (act === 'hearts') {
               spawnHearts(3);
             } else if (act === 'inspect') {
               spawnTrail(dest.x + 52, dest.y + 88, 'paw', 2000);
@@ -241,13 +289,14 @@ export function InteractiveCat() {
               phaseRef.current = 'returning';
               setPhase('returning');
               setFacing(home.x < posRef.current.x ? -1 : 1);
-            }, 1300);
+            }, act === 'moon' ? 2200 : 1300);
           } else {
             // Arrived cleanly at exact dock-aligned home coordinates
+            const wasMoon = currentActionRef.current === 'moon';
             phaseRef.current = 'idle';
             setPhase('idle');
             setFacing(1);
-            showQuip('back home~ 🐾', 1300);
+            showQuip(wasMoon ? 'moon-kissed~ 💫' : 'back home~ 🐾', 1500);
           }
         } else {
           const stepDist = Math.min(dist, speed * dt);
@@ -333,6 +382,7 @@ export function InteractiveCat() {
 
   const isTraveling = phase === 'going' || phase === 'returning';
   const isActing = phase === 'acting';
+  const isMoonFloating = isActing && spotAction === 'moon';
   const showHappyEyes =
     mood === 'happy' || (isActing && (spotAction === 'hearts' || spotAction === 'spark'));
   const headTilt =
@@ -344,6 +394,8 @@ export function InteractiveCat() {
 
   const bodyAnimClass = isTraveling
     ? 'animate-cat-trot'
+    : isMoonFloating
+    ? 'animate-lunar-float'
     : isActing && spotAction === 'pounce'
     ? 'animate-cat-hop'
     : isActing && spotAction === 'spark'
@@ -361,7 +413,7 @@ export function InteractiveCat() {
         />
       )}
 
-      {/* Dust puffs while running + pawprints/sparkles at click spot */}
+      {/* Dust puffs while running + pawprints/sparkles/moons at click spot */}
       {trails.map((item) =>
         item.kind === 'dust' ? (
           <div
@@ -377,7 +429,7 @@ export function InteractiveCat() {
             className="animate-float-up pointer-events-none fixed z-30 -translate-x-1/2 -translate-y-1/2 text-base"
             style={{ left: item.x, top: item.y }}
           >
-            {item.kind === 'paw' ? '🐾' : '✨'}
+            {item.kind === 'paw' ? '🐾' : item.kind === 'moon' ? '🌙' : '✨'}
           </div>
         )
       )}
@@ -444,9 +496,10 @@ export function InteractiveCat() {
               xmlns="http://www.w3.org/2000/svg"
               style={{
                 transform: `scaleX(${facing})`,
-                transition: 'transform 160ms ease-out',
-                filter:
-                  'drop-shadow(0 0 1.5px rgba(255,255,255,0.65)) drop-shadow(0 10px 18px rgba(0,0,0,0.45))',
+                transition: 'transform 160ms ease-out, filter 300ms ease-out',
+                filter: isMoonFloating
+                  ? 'drop-shadow(0 0 12px rgba(254,240,138,0.95)) drop-shadow(0 12px 24px rgba(0,0,0,0.45))'
+                  : 'drop-shadow(0 0 1.5px rgba(255,255,255,0.65)) drop-shadow(0 10px 18px rgba(0,0,0,0.45))',
               }}
             >
               {/* Striped Ginger Tail */}
@@ -571,6 +624,22 @@ export function InteractiveCat() {
                   <>
                     <path d="M36 51 Q 41 54, 46 51" stroke="#141414" strokeWidth="3.2" strokeLinecap="round" />
                     <path d="M66 51 Q 71 54, 76 51" stroke="#141414" strokeWidth="3.2" strokeLinecap="round" />
+                  </>
+                ) : isMoonFloating ? (
+                  <>
+                    {/* Glowing Star-Struck Moon Eyes */}
+                    <path
+                      d="M41 44 L42.7 48.5 L47.2 50 L42.7 51.5 L41 56 L39.3 51.5 L34.8 50 L39.3 48.5 Z"
+                      fill="#f59e0b"
+                      stroke="#141414"
+                      strokeWidth="1.4"
+                    />
+                    <path
+                      d="M71 44 L72.7 48.5 L77.2 50 L72.7 51.5 L71 56 L69.3 51.5 L64.8 50 L69.3 48.5 Z"
+                      fill="#f59e0b"
+                      stroke="#141414"
+                      strokeWidth="1.4"
+                    />
                   </>
                 ) : showHappyEyes ? (
                   <>

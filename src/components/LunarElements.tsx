@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** Deterministic hash & 3D value noise for realistic lunar maria & highlands */
 function hash3(x: number, y: number, z: number): number {
@@ -211,19 +211,69 @@ function RealisticMoonCanvas() {
 }
 
 export function HeroMoon() {
+  const [moonMagic, setMoonMagic] = useState(false);
+  const [rippleKey, setRippleKey] = useState(0);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onLunarMagic = () => {
+      setMoonMagic(true);
+      setRippleKey((k) => k + 1);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setMoonMagic(false), 2600);
+    };
+
+    window.addEventListener('lunar-cat-magic', onLunarMagic);
+    return () => {
+      window.removeEventListener('lunar-cat-magic', onLunarMagic);
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   return (
     <div
-      aria-hidden="true"
-      className="pointer-events-none absolute right-4 top-16 z-0 opacity-75 sm:right-auto sm:left-[55%] sm:top-20 sm:-translate-x-1/2 sm:opacity-85"
+      id="hero-moon"
+      data-moon-target="true"
+      title="Click the moon for a kitty surprise!"
+      className={`group absolute right-4 top-16 z-10 cursor-pointer transition-all duration-500 sm:right-auto sm:left-[55%] sm:top-20 sm:-translate-x-1/2 ${
+        moonMagic ? 'scale-110 opacity-100' : 'opacity-85 hover:scale-105 hover:opacity-100'
+      }`}
     >
       <div className="relative flex items-center justify-center">
+        {/* Soft Lunar Halo (blooms warmly when kitty visits the Moon) */}
         <div
-          className="pointer-events-none absolute h-40 w-40 rounded-full opacity-30 blur-2xl"
+          className={`pointer-events-none absolute rounded-full blur-2xl transition-all duration-700 ${
+            moonMagic ? 'h-56 w-56 opacity-75' : 'h-40 w-40 opacity-30 group-hover:opacity-50'
+          }`}
           style={{
-            background:
-              'radial-gradient(circle, rgba(254, 243, 199, 0.55), rgba(139, 92, 246, 0.16) 60%, transparent 75%)',
+            background: moonMagic
+              ? 'radial-gradient(circle, rgba(254, 240, 138, 0.8), rgba(255, 107, 74, 0.35) 55%, transparent 75%)'
+              : 'radial-gradient(circle, rgba(254, 243, 199, 0.55), rgba(139, 92, 246, 0.16) 60%, transparent 75%)',
           }}
         />
+
+        {/* Expanding Moonbeam Ripple Ring & Shooting Stars on Cat Arrival */}
+        {moonMagic && (
+          <div key={rippleKey} className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span className="animate-moon-ripple absolute h-36 w-36 rounded-full border-2 border-amber-200/80" />
+            <span
+              className="animate-moon-ripple absolute h-36 w-36 rounded-full border border-white/60"
+              style={{ animationDelay: '220ms' }}
+            />
+            <span
+              className="animate-shooting-star absolute -right-12 -top-6 h-0.5 w-14 -rotate-[32deg] rounded-full bg-gradient-to-l from-transparent via-amber-100 to-white shadow-[0_0_8px_#fef3c7]"
+            />
+            <span
+              className="animate-shooting-star absolute -left-8 -top-10 h-0.5 w-10 -rotate-[32deg] rounded-full bg-gradient-to-l from-transparent via-amber-200 to-white shadow-[0_0_8px_#fde68a]"
+              style={{ animationDelay: '180ms' }}
+            />
+            <span
+              className="animate-shooting-star absolute right-2 -top-12 h-0.5 w-12 -rotate-[32deg] rounded-full bg-gradient-to-l from-transparent via-rose-200 to-white shadow-[0_0_8px_#fecdd3]"
+              style={{ animationDelay: '340ms' }}
+            />
+          </div>
+        )}
+
         <RealisticMoonCanvas />
       </div>
     </div>
