@@ -29,7 +29,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             01 // Selected Projects
           </p>
           <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Projects &amp; builds.
+            Projects &amp;{' '}
+            <span className="font-serif text-accent font-normal italic">builds.</span>
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
             Hover cards for 3D tilt, filter by focus area, or inspect architecture and code highlights.

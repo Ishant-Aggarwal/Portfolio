@@ -34,10 +34,12 @@ export function ContactSection() {
           {/* Left Side */}
           <div className="lg:col-span-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-              04 // Get In Touch
+              05 // Get In Touch
             </p>
             <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Open to internships &amp; engineering builds.
+              Let&apos;s build &amp;{' '}
+              <span className="font-serif text-accent font-normal italic">create</span>{' '}
+              together.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
               Looking for software development or AI &amp; Data Science internship opportunities where I can contribute strong analytical thinking, C/C++ problem solving, and collaborative energy.

@@ -47,6 +47,7 @@ export function CommandPalette({
     const navActions: PaletteAction[] = [
       { id: 'nav-top', group: 'Navigate', label: 'Back to Top', hint: '#top', icon: 'nav', run: () => jump('top') },
       { id: 'nav-projects', group: 'Navigate', label: 'Selected Projects', hint: '#projects', icon: 'nav', run: () => jump('projects') },
+      { id: 'nav-photo', group: 'Navigate', label: 'Photography (@picsbyishant)', hint: '#photography', icon: 'nav', run: () => jump('photography') },
       { id: 'nav-craft', group: 'Navigate', label: 'Skills & Foundations', hint: '#capabilities', icon: 'nav', run: () => jump('capabilities') },
       { id: 'nav-edu', group: 'Navigate', label: 'Education & Leadership', hint: '#education', icon: 'nav', run: () => jump('education') },
       { id: 'nav-contact', group: 'Navigate', label: 'Contact & Socials', hint: '#contact', icon: 'nav', run: () => jump('contact') },

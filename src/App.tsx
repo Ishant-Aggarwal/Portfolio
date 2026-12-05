@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
 import { ProjectsSection } from './components/ProjectsSection';
+import { PhotographySection } from './components/PhotographySection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
@@ -49,7 +50,7 @@ export function App() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(640px circle at ${pointer.x}% ${pointer.y}%, rgb(var(--accent-rgb) / 0.08), transparent 60%)`,
+          background: `radial-gradient(680px circle at ${pointer.x}% ${pointer.y}%, rgb(var(--accent-rgb) / 0.08), transparent 60%)`,
         }}
       />
 
@@ -63,6 +64,7 @@ export function App() {
         <Hero onAccentChange={setAccent} onOpenPalette={() => setPaletteOpen(true)} />
         <TechMarquee />
         <ProjectsSection onSelectProject={setSelectedProject} />
+        <PhotographySection />
         <CapabilitiesSection />
         <ExperienceSection />
         <ContactSection />
@@ -71,7 +73,8 @@ export function App() {
       <footer className="relative z-10 border-t border-white/10 bg-[#06070b]/90">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-400 sm:flex-row sm:px-6">
           <p className="font-mono">
-            © {new Date().getFullYear()} {PORTFOLIO.profile.name} · Built with React, Vite &amp; Tailwind CSS
+            © {new Date().getFullYear()} {PORTFOLIO.profile.name} · Engineering &amp; Visuals (
+            {PORTFOLIO.profile.instaHandle})
           </p>
           <a
             href="#top"

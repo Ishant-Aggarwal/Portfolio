@@ -2,8 +2,8 @@
  * ============================================================================
  * PORTFOLIO CONFIGURATION & CONTENT — ISHANT AGGARWAL
  * ============================================================================
- * Edit this file to update personal details, projects, coursework, skills,
- * and contact information across the entire website.
+ * Edit this file to update personal details, projects, photography (@picsbyishant),
+ * coursework, skills, and contact information across the entire website.
  */
 
 export type AccentTheme = 'lime' | 'cyan' | 'violet' | 'ember';
@@ -38,6 +38,20 @@ export interface ProjectItem {
   };
 }
 
+export interface PhotoItem {
+  id: string;
+  title: string;
+  location: string;
+  date: string;
+  caption: string;
+  image: string;
+  instagramUrl: string;
+  likes: number;
+  comments: number;
+  collection: 'recent' | 'top';
+  tags: string[];
+}
+
 export interface BackgroundItem {
   id: string;
   title: string;
@@ -63,6 +77,10 @@ export const PORTFOLIO = {
     name: 'Ishant Aggarwal',
     initials: 'IA',
     handle: '@Ishant-Aggarwal',
+    instaHandle: '@picsbyishant',
+    instaUrl: 'https://www.instagram.com/picsbyishant/',
+    instaFollowers: '1,636',
+    instaBio: "APS'24 · USAR AI-DS '29 · Travel, Campus & Street Frames",
     location: 'New Delhi, India',
     availability: 'Open to Software & AI/DS Internships',
     email: 'ishantaqua123@gmail.com',
@@ -79,20 +97,25 @@ export const PORTFOLIO = {
     ],
     roles: [
       'B.Tech AI & Data Science Student',
+      'Visual Storyteller (@picsbyishant)',
       'C / C++ & DSA Problem Solver',
-      'Unity 2D Game Developer',
-      'Aspiring Software & AI Engineer',
+      'Unity 2D & Product Builder',
     ],
-    headlinePrefix: 'Building',
-    headlineHighlight: 'practical',
-    headlineSuffix: 'AI & software.',
-    bio: 'Second-year B.Tech AI & Data Science student at USAR, GGSIPU (CGPA: 9.68/10). Strong analytical problem-solver across C/C++, DSA, Unity, and collaborative engineering projects.',
+    headlinePrefix: 'Designing',
+    headlineHighlight: 'thoughtful',
+    headlineSuffix: 'AI, software & visuals.',
+    bio: 'Second-year B.Tech AI & Data Science student at USAR, GGSIPU (CGPA: 9.68/10). Bridging analytical engineering in C/C++, DSA, and Unity with a creative eye for design and visual storytelling at @picsbyishant.',
     stats: [
       { value: '9.68/10', label: 'Current CGPA (B.Tech AI & DS)' },
-      { value: '2nd Yr', label: 'USAR, GGSIPU (2025 – Present)' },
+      { value: '1,636', label: 'Community on @picsbyishant' },
       { value: 'C / C++', label: 'DSA, Unity & AI Fundamentals' },
     ],
     socials: [
+      {
+        label: 'Instagram (Photography)',
+        url: 'https://www.instagram.com/picsbyishant/',
+        handle: '@picsbyishant',
+      },
       {
         label: 'LinkedIn',
         url: 'https://www.linkedin.com/in/ishant-aggarwal-78b7b428a/',
@@ -118,16 +141,123 @@ export const PORTFOLIO = {
       'Basic Machine Learning',
     ],
     rowTwo: [
-      'Unity',
+      'Unity 2D',
       'Git (Basic)',
-      'Computer Organization & Architecture',
+      'Canva',
+      'Visual Storytelling',
       'AI Fundamentals',
       'Mathematics for AI',
       'Probability & Statistics',
-      'Canva',
-      'Microsoft Excel / PowerPoint / Word',
+      'Microsoft Excel / PowerPoint',
     ],
   },
+
+  photography: [
+    {
+      id: 'triund-trek',
+      title: 'Triund Trek — Chasing Clouds',
+      location: 'Himachal Pradesh',
+      date: 'Jul 15, 2026',
+      caption: 'One step at a time, chasing clouds and mountain views. The Triund trek begins.',
+      image: '/photography/triund-trek.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/Daz5ouKEbKa/',
+      likes: 303,
+      comments: 5,
+      collection: 'top',
+      tags: ['Most Liked #1', 'Mountains', 'Travel'],
+    },
+    {
+      id: 'dubai-mall',
+      title: 'Burj & Downtown Skyline',
+      location: 'Dubai Mall, UAE',
+      date: 'Mar 5, 2026',
+      caption: 'Lost in the lights and skyline of Downtown Dubai — where every corner feels larger than life.',
+      image: '/photography/dubai-mall.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DVgO9cyEd9N/',
+      likes: 255,
+      comments: 16,
+      collection: 'top',
+      tags: ['Most Liked #2', 'Nightscape', 'Architecture'],
+    },
+    {
+      id: 'mihima-diwali',
+      title: 'Mihima 2026 — Diwali Night',
+      location: 'USAR, GGSIPU',
+      date: 'Nov 8, 2026',
+      caption: 'A little sparkle, laughter, and festive memories from Mihima 2026 Diwali celebrations.',
+      image: '/photography/mihima-diwali-2026.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DfesmuuH5QL/',
+      likes: 99,
+      comments: 10,
+      collection: 'recent',
+      tags: ['Latest Post', 'Campus', 'Festive'],
+    },
+    {
+      id: 'garba-26',
+      title: "Garba '26 — Rhythm & Lights",
+      location: 'New Delhi',
+      date: 'Oct 27, 2026',
+      caption: 'One night, a thousand colours, and memories for a lifetime at Garba ’26.',
+      image: '/photography/garba-night-2026.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/De_-rE5Hx7T/',
+      likes: 129,
+      comments: 25,
+      collection: 'recent',
+      tags: ['Most Discussed', 'Recent', 'Culture'],
+    },
+    {
+      id: 'dhow-cruise',
+      title: 'Dhow Cruise — Glittering Waters',
+      location: 'Dubai Marina, UAE',
+      date: 'Mar 22, 2026',
+      caption: 'Sailing through glittering waters with city lights dancing around on a calm Dubai night.',
+      image: '/photography/dubai-dhow-cruise.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DWLpCe4keOf/',
+      likes: 143,
+      comments: 3,
+      collection: 'top',
+      tags: ['Most Liked #3', 'Night', 'Travel'],
+    },
+    {
+      id: 'naddi-dharamshala',
+      title: 'Naddi — Where Mountains Meet Sky',
+      location: 'Dharamshala, Himachal',
+      date: 'Jul 5, 2026',
+      caption: 'Day 1: Naddi, Dharamshala. Found peace where the mountains meet the sky.',
+      image: '/photography/naddi-dharamshala.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DaZ93BuEVyt/',
+      likes: 136,
+      comments: 8,
+      collection: 'recent',
+      tags: ['Recent', 'Landscape', 'Himachal'],
+    },
+    {
+      id: 'museum-future',
+      title: 'Museum of the Future',
+      location: 'Dubai, UAE',
+      date: 'Mar 17, 2026',
+      caption: 'Stepping into tomorrow before the world catches up — architecture, innovation, and calligraphy.',
+      image: '/photography/museum-of-future.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DV-4Jw1keoF/',
+      likes: 133,
+      comments: 8,
+      collection: 'top',
+      tags: ['Architecture', 'Design', 'Dubai'],
+    },
+    {
+      id: 'dubai-frame',
+      title: 'Dubai Frame — Golden Views',
+      location: 'Zabeel Park, Dubai',
+      date: 'Mar 14, 2026',
+      caption: 'Standing between old Dubai and new Dubai at the iconic Dubai Frame.',
+      image: '/photography/dubai-frame.jpg',
+      instagramUrl: 'https://www.instagram.com/picsbyishant/p/DV3DEiGkZVd/',
+      likes: 112,
+      comments: 10,
+      collection: 'recent',
+      tags: ['Golden Hour', 'Geometry', 'Dubai'],
+    },
+  ] satisfies PhotoItem[],
 
   projects: [
     {
@@ -283,12 +413,12 @@ public void ToggleQuantumState() {
     },
     {
       id: 'unity',
-      label: '03 / INTERACTIVE & PRODUCT',
-      title: 'Unity 2D & System Prototyping',
+      label: '03 / DESIGN & PROTOTYPING',
+      title: 'Unity 2D, Visuals & Product UX',
       description:
-        'Designing interactive game mechanics and centralized product workflows—from wave-particle 2D runners to fleet tracking prototypes.',
-      metric: 'Unity · Prototypes',
-      tags: ['Unity', 'Gameplay Systems', 'Workflow Design', 'Canva', 'Git'],
+        'Combining gameplay systems, Canva visual craft, and photography composition with product interface prototyping like YatraSymna.',
+      metric: 'Unity · Design',
+      tags: ['Unity', 'Interface Design', 'Canva', 'Photography', 'Git'],
     },
     {
       id: 'teamwork',
@@ -339,7 +469,7 @@ public void ToggleQuantumState() {
       period: 'Profile',
       location: 'English · Hindi',
       summary:
-        'Well-rounded technical toolkit paired with structured analytical thinking and bilingual communication.',
+        'Well-rounded technical and creative toolkit paired with structured analytical thinking and bilingual communication.',
       highlights: [
         'Soft Skills: Analytical Thinking, Problem Solving, Teamwork, Leadership, Communication, Time Management, Adaptability.',
         'Tools & Technologies: Unity, Git (Basic), Microsoft Excel, Microsoft PowerPoint, Microsoft Word, Canva.',

@@ -8,10 +8,11 @@ export function CapabilitiesSection() {
     <section id="capabilities" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
       <div className="max-w-2xl">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-          02 // Skills &amp; Foundations
+          03 // Skills &amp; Foundations
         </p>
         <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          Analytical fundamentals meet hands-on building.
+          Analytical craft meets{' '}
+          <span className="font-serif text-accent font-normal italic">visual design.</span>
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
           Combining C/C++ problem solving, AI &amp; Data Science coursework, Unity 2D development, and collaborative team execution.

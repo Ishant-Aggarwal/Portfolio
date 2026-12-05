@@ -41,12 +41,11 @@ body {
   background-color: var(--bg-canvas);
 }
 
-/* Subtle architectural grid */
+/* Soft editorial dot matrix */
 .bg-architect-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* Accent helpers bound to CSS variables */
