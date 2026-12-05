@@ -11,10 +11,13 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
 import { ProjectModal } from './components/ProjectModal';
 import { CommandPalette } from './components/CommandPalette';
+import { CursorHueAura } from './components/CursorHueAura';
+import { InteractiveCat } from './components/InteractiveCat';
 
 export function App() {
   const [accent, setAccent] = useState<AccentTheme>('terracotta');
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [hueEnabled, setHueEnabled] = useState(true);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
@@ -34,6 +37,8 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#f6f4ef] text-zinc-900">
+      {hueEnabled && <CursorHueAura />}
+
       <Navbar
         accent={accent}
         onAccentChange={setAccent}
@@ -91,6 +96,8 @@ export function App() {
         </div>
       </footer>
 
+      <InteractiveCat />
+
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
@@ -101,6 +108,8 @@ export function App() {
         onClose={() => setPaletteOpen(false)}
         onAccentChange={setAccent}
         onSelectProject={setSelectedProject}
+        hueEnabled={hueEnabled}
+        onToggleHue={() => setHueEnabled((prev) => !prev)}
       />
     </div>
   );

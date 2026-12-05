@@ -7,6 +7,8 @@ interface CommandPaletteProps {
   onClose: () => void;
   onAccentChange: (theme: AccentTheme) => void;
   onSelectProject: (project: ProjectItem) => void;
+  hueEnabled: boolean;
+  onToggleHue: () => void;
 }
 
 interface PaletteAction {
@@ -23,6 +25,8 @@ export function CommandPalette({
   onClose,
   onAccentChange,
   onSelectProject,
+  hueEnabled,
+  onToggleHue,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
 
@@ -86,6 +90,17 @@ export function CommandPalette({
 
     const utilActions: PaletteAction[] = [
       {
+        id: 'toggle-hue',
+        group: 'Utilities',
+        label: hueEnabled ? 'Disable Cursor Hue Aura' : 'Enable Cursor Hue Aura',
+        hint: hueEnabled ? 'Active' : 'Off',
+        icon: 'theme',
+        run: () => {
+          onToggleHue();
+          onClose();
+        },
+      },
+      {
         id: 'copy-email',
         group: 'Utilities',
         label: `Copy Email (${PORTFOLIO.profile.email})`,
@@ -99,7 +114,7 @@ export function CommandPalette({
     ];
 
     return [...navActions, ...projectActions, ...themeActions, ...utilActions];
-  }, [onAccentChange, onClose, onSelectProject]);
+  }, [hueEnabled, onAccentChange, onClose, onSelectProject, onToggleHue]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
