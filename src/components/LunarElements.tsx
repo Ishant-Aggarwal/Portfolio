@@ -1,57 +1,233 @@
+import { useEffect, useRef } from 'react';
+
+/** Deterministic hash & 3D value noise for realistic lunar maria & highlands */
+function hash3(x: number, y: number, z: number): number {
+  const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function smoothstep(t: number): number {
+  return t * t * (3 - 2 * t);
+}
+
+function noise3(x: number, y: number, z: number): number {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const iz = Math.floor(z);
+  const fx = smoothstep(x - ix);
+  const fy = smoothstep(y - iy);
+  const fz = smoothstep(z - iz);
+
+  const c000 = hash3(ix, iy, iz);
+  const c100 = hash3(ix + 1, iy, iz);
+  const c010 = hash3(ix, iy + 1, iz);
+  const c110 = hash3(ix + 1, iy + 1, iz);
+  const c001 = hash3(ix, iy, iz + 1);
+  const c101 = hash3(ix + 1, iy, iz + 1);
+  const c011 = hash3(ix, iy + 1, iz + 1);
+  const c111 = hash3(ix + 1, iy + 1, iz + 1);
+
+  const x00 = lerp(c000, c100, fx);
+  const x10 = lerp(c010, c110, fx);
+  const x01 = lerp(c001, c101, fx);
+  const x11 = lerp(c011, c111, fx);
+
+  return lerp(lerp(x00, x10, fy), lerp(x01, x11, fy), fz);
+}
+
+function fbm3(x: number, y: number, z: number, octaves = 5): number {
+  let value = 0;
+  let amp = 0.5;
+  let freq = 1;
+  for (let i = 0; i < octaves; i++) {
+    value += amp * noise3(x * freq, y * freq, z * freq);
+    freq *= 2.04;
+    amp *= 0.5;
+  }
+  return value;
+}
+
+interface Crater {
+  x: number;
+  y: number;
+  r: number;
+  depth: number;
+}
+
+function createCraters(): Crater[] {
+  const craters: Crater[] = [];
+  for (let i = 0; i < 110; i++) {
+    const a = hash3(i * 1.3, 4.7, 9.1) * Math.PI * 2;
+    const rad = Math.sqrt(hash3(i * 2.1, 8.3, 1.7)) * 0.92;
+    const sizeRand = hash3(i * 3.7, 2.9, 5.3);
+    const r = i < 8 ? 0.09 + sizeRand * 0.11 : 0.018 + Math.pow(sizeRand, 2.2) * 0.075;
+    craters.push({
+      x: Math.cos(a) * rad,
+      y: Math.sin(a) * rad,
+      r,
+      depth: i < 8 ? 0.42 : 0.28 + sizeRand * 0.25,
+    });
+  }
+  return craters;
+}
+
+const LUNAR_CRATERS = createCraters();
+
+function RealisticMoonCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const size = 440;
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = 148;
+
+    // Sunlight direction (gibbous-to-crescent dramatic angle highlighting craters along terminator)
+    const lx = -0.82;
+    const ly = -0.26;
+    const lz = 0.51;
+
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+
+    for (let py = 0; py < size; py++) {
+      for (let px = 0; px < size; px++) {
+        const dx = (px - cx) / radius;
+        const dy = (py - cy) / radius;
+        const distSq = dx * dx + dy * dy;
+        const idx = (py * size + px) * 4;
+
+        if (distSq > 1.0) {
+          // Soft outer atmospheric moonlight halo near lit limb
+          const dist = Math.sqrt(distSq);
+          if (dist < 1.38) {
+            const halo = Math.pow(1 - (dist - 1) / 0.38, 2.4);
+            const sunFacing = Math.max(0.15, (dx * lx + dy * ly) * 0.5 + 0.55);
+            const alpha = halo * sunFacing * 48;
+            data[idx] = 248;
+            data[idx + 1] = 236;
+            data[idx + 2] = 205;
+            data[idx + 3] = Math.min(255, alpha);
+          }
+          continue;
+        }
+
+        const nz = Math.sqrt(Math.max(0, 1 - distSq));
+        let nx = dx;
+        let ny = dy;
+        let nzz = nz;
+
+        // Large-scale lunar maria (dark basalt plains) + highland regolith texture
+        const mariaNoise = fbm3(nx * 2.2 + 1.4, ny * 2.2 - 0.8, nzz * 2.2 + 0.5, 5);
+        const microDetail = fbm3(nx * 14.0, ny * 14.0, nzz * 14.0, 3);
+        const mariaMask = smoothstep(Math.min(1, Math.max(0, (mariaNoise - 0.34) * 2.3)));
+
+        // Base albedo: darker basaltic maria (~0.42) vs bright dusty highlands (~0.92)
+        let albedo = lerp(0.36, 0.94, mariaMask) * (0.86 + microDetail * 0.28);
+
+        // Micro relief normal perturbation
+        nx += (microDetail - 0.5) * 0.14;
+        ny += (fbm3(nx * 14 + 4.1, ny * 14, nzz * 14, 2) - 0.5) * 0.14;
+
+        // Crater rim & bowl shading
+        for (let i = 0; i < LUNAR_CRATERS.length; i++) {
+          const c = LUNAR_CRATERS[i];
+          const cdx = dx - c.x;
+          const cdy = dy - c.y;
+          const cr2 = cdx * cdx + cdy * cdy;
+          const maxR = c.r * 1.25;
+          if (cr2 < maxR * maxR) {
+            const d = Math.sqrt(cr2) / c.r;
+            if (d > 0.001) {
+              const ux = cdx / (d * c.r);
+              const uy = cdy / (d * c.r);
+              if (d < 0.82) {
+                // Concave crater floor
+                const slope = (d / 0.82) * c.depth * 0.65;
+                nx -= ux * slope;
+                ny -= uy * slope;
+                albedo *= 0.94;
+              } else if (d < 1.18) {
+                // Raised sunlit/shadowed crater rim
+                const rim = Math.sin(((d - 0.82) / 0.36) * Math.PI) * c.depth * 0.72;
+                nx += ux * rim;
+                ny += uy * rim;
+                albedo *= 1.07;
+              }
+            }
+          }
+        }
+
+        // Normalize perturbed surface normal
+        const nLen = Math.hypot(nx, ny, nzz) || 1;
+        nx /= nLen;
+        ny /= nLen;
+        nzz /= nLen;
+
+        // Lunar Lommel-Seeliger / powdery regolith diffuse reflectance
+        const rawDot = nx * lx + ny * ly + nzz * lz;
+        const sunDot = Math.max(0, rawDot);
+        const regolith = sunDot > 0 ? Math.pow(sunDot, 0.72) * (0.85 + 0.15 / (nz + 0.35)) : 0;
+
+        // Subtle cool earthshine on the unlit side of the moon
+        const earthshine = 0.052 * (0.55 + 0.45 * nz);
+        const lit = regolith * albedo + earthshine * albedo;
+
+        // Crisp anti-aliased limb edge
+        const edgeAlpha = distSq > 0.975 ? Math.max(0, (1 - distSq) / 0.025) : 1;
+
+        // Subtle warm-ivory moonlight on lit regolith, cool slate-blue on earthshine
+        const rCol = Math.min(255, (lit * 246 + earthshine * 110) * 1.02);
+        const gCol = Math.min(255, lit * 238 + earthshine * 124);
+        const bCol = Math.min(255, lit * 222 + earthshine * 158);
+
+        data[idx] = rCol;
+        data[idx + 1] = gCol;
+        data[idx + 2] = bCol;
+        data[idx + 3] = Math.round(edgeAlpha * 242);
+      }
+    }
+
+    ctx.putImageData(img, 0, 0);
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={440}
+      height={440}
+      className="h-[220px] w-[220px] sm:h-[260px] sm:w-[260px]"
+    />
+  );
+}
+
 export function LunarBackdrop() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Luminous Crescent Moon + Orbit Ring in Upper Right Sky */}
-      <div className="absolute -right-10 top-14 opacity-40 sm:right-8 sm:top-20 sm:opacity-50">
-        <svg
-          width="220"
-          height="220"
-          viewBox="0 0 220 220"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <radialGradient id="moon-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#fde68a" stopOpacity="0.28" />
-              <stop offset="65%" stopColor="var(--accent)" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="crescent-fill" x1="65" y1="50" x2="150" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#fef3c7" />
-              <stop offset="100%" stopColor="#f7c17a" />
-            </linearGradient>
-          </defs>
-
-          <circle cx="110" cy="110" r="102" fill="url(#moon-glow)" />
-          <circle
-            cx="110"
-            cy="110"
-            r="76"
-            stroke="rgba(255,255,255,0.08)"
-            strokeWidth="1"
-            strokeDasharray="3 6"
+      {/* Realistic 3D-shaded Moon + Soft Atmospheric Sky Glow */}
+      <div className="absolute -right-6 top-10 opacity-75 sm:right-6 sm:top-12 sm:opacity-85">
+        <div className="relative flex items-center justify-center">
+          <div
+            className="pointer-events-none absolute h-56 w-56 rounded-full opacity-30 blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(254, 243, 199, 0.55), rgba(139, 92, 246, 0.16) 60%, transparent 75%)',
+            }}
           />
-
-          {/* Crescent Moon */}
-          <path
-            d="M126 56 C96 58, 74 84, 76 116 C78 146, 104 168, 136 164 C112 156, 98 134, 100 108 C102 84, 112 67, 126 56 Z"
-            fill="url(#crescent-fill)"
-            fillOpacity="0.88"
-          />
-
-          {/* 4-point star sparkles */}
-          <path
-            d="M154 68 L156 75 L163 77 L156 79 L154 86 L152 79 L145 77 L152 75 Z"
-            fill="#fef3c7"
-            className="animate-twinkle"
-            style={{ transformOrigin: '154px 77px' }}
-          />
-          <circle cx="52" cy="80" r="1.6" fill="#fef3c7" className="animate-twinkle-slow" />
-          <circle cx="164" cy="138" r="1.4" fill="#fef3c7" className="animate-twinkle" />
-        </svg>
+          <RealisticMoonCanvas />
+        </div>
       </div>
 
       {/* Subtle Ambient Stars Scattered Across Sky */}
@@ -78,20 +254,32 @@ export function LunarDivider() {
       className="mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6"
     >
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/12 to-white/15" />
-      <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 backdrop-blur-sm">
-        {/* 5 miniature lunar phases */}
-        <svg width="88" height="14" viewBox="0 0 88 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* New / thin rim */}
-          <circle cx="7" cy="7" r="4.5" stroke="rgba(255,255,255,0.3)" strokeWidth="1" />
-          {/* Waxing crescent */}
-          <path d="M26 2.5 C23.5 3.2, 22.2 5.2, 22.5 7.4 C22.8 9.6, 24.4 11.1, 26.5 11.4 C24.9 10.6, 24.2 8.9, 24.4 7 C24.6 5.2, 25.2 3.5, 26 2.5 Z" fill="#fde68a" fillOpacity="0.85" />
-          {/* Full moon accent */}
-          <circle cx="44" cy="7" r="4.8" fill="var(--accent)" fillOpacity="0.85" />
-          {/* Waning crescent */}
-          <path d="M62 2.5 C64.5 3.2, 65.8 5.2, 65.5 7.4 C65.2 9.6, 63.6 11.1, 61.5 11.4 C63.1 10.6, 63.8 8.9, 63.6 7 C63.4 5.2, 62.8 3.5, 62 2.5 Z" fill="#fde68a" fillOpacity="0.85" />
-          {/* Star dot */}
-          <circle cx="81" cy="7" r="2" fill="rgba(255,255,255,0.45)" />
-        </svg>
+      <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 backdrop-blur-sm">
+        {/* Realistic shaded mini lunar phase spheres */}
+        <span
+          className="h-2.5 w-2.5 rounded-full border border-white/25 bg-[#12101c]"
+          style={{ boxShadow: 'inset -3px 0 3px rgba(254,243,199,0.22)' }}
+        />
+        <span
+          className="h-2.5 w-2.5 rounded-full bg-[#12101c]"
+          style={{ boxShadow: 'inset -4px -1px 0 0 rgba(246,232,199,0.88)' }}
+        />
+        <span
+          className="h-3 w-3 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle at 38% 35%, #fff8e7 0%, #d9ceb5 58%, #7a736b 100%)',
+            boxShadow: '0 0 10px rgba(254, 243, 199, 0.45)',
+          }}
+        />
+        <span
+          className="h-2.5 w-2.5 rounded-full bg-[#12101c]"
+          style={{ boxShadow: 'inset 4px -1px 0 0 rgba(246,232,199,0.88)' }}
+        />
+        <span
+          className="h-2.5 w-2.5 rounded-full border border-white/25 bg-[#12101c]"
+          style={{ boxShadow: 'inset 3px 0 3px rgba(254,243,199,0.22)' }}
+        />
       </div>
       <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/12 to-white/15" />
     </div>
