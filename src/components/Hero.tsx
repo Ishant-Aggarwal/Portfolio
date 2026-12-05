@@ -34,23 +34,16 @@ export function Hero({ onOpenPalette }: HeroProps) {
       id="top"
       className="relative mx-auto max-w-6xl px-4 pb-12 pt-24 sm:px-6 md:pb-16 md:pt-28"
     >
-      {/* Subtle warm editorial wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full opacity-20 blur-3xl"
-        style={{ backgroundColor: 'var(--accent)' }}
-      />
-
       <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Light Editorial Typography & CTA */}
+        {/* Left Column: Frosted Editorial Typography & CTA */}
         <div className="lg:col-span-7">
           {/* Availability Pill */}
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-zinc-900/12 bg-white/80 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 shadow-sm backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="animate-pulse-ring bg-accent absolute inline-flex h-full w-full rounded-full opacity-75" />
               <span className="bg-accent relative inline-flex h-2 w-2 rounded-full" />
             </span>
-            <span className="font-mono text-xs font-medium text-zinc-800">
+            <span className="font-mono text-xs font-medium text-zinc-200">
               {PORTFOLIO.profile.availability}
             </span>
           </div>
@@ -62,19 +55,19 @@ export function Hero({ onOpenPalette }: HeroProps) {
           </div>
 
           {/* Editorial Mixed-Typeface Headline */}
-          <h1 className="font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-zinc-950 sm:text-6xl lg:text-[62px]">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-[#f6f3ec] sm:text-6xl lg:text-[62px]">
             {PORTFOLIO.profile.headlinePrefix}{' '}
             <span className="font-serif text-accent relative inline-block font-normal italic tracking-normal sm:text-[68px] lg:text-[72px]">
               {PORTFOLIO.profile.headlineHighlight}
               <span
                 aria-hidden="true"
-                className="bg-accent/35 absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full"
+                className="bg-accent/40 absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full"
               />
             </span>{' '}
             {PORTFOLIO.profile.headlineSuffix}
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-700 sm:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
             {PORTFOLIO.profile.bio}
           </p>
 
@@ -90,7 +83,7 @@ export function Hero({ onOpenPalette }: HeroProps) {
 
             <a
               href="#photography"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-900/15 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 shadow-sm transition-all hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-accent hover:bg-white/[0.1]"
             >
               <Camera className="h-4 w-4 text-accent" />
               <span>@picsbyishant</span>
@@ -99,20 +92,20 @@ export function Hero({ onOpenPalette }: HeroProps) {
             <button
               type="button"
               onClick={onOpenPalette}
-              className="hidden items-center gap-1.5 rounded-full border border-zinc-900/12 bg-white/70 px-4 py-3 font-mono text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-900/30 hover:text-zinc-950 sm:inline-flex cursor-pointer"
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-3 font-mono text-xs font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white sm:inline-flex cursor-pointer"
             >
               <span>⌘K</span>
             </button>
           </div>
 
-          {/* Minimal Hairline Metrics Strip */}
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-zinc-900/12 pt-5">
+          {/* Hairline Metrics Strip */}
+          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/12 pt-5">
             {PORTFOLIO.profile.stats.map((stat) => (
               <div key={stat.label}>
-                <p className="font-display text-2xl font-bold text-zinc-950 sm:text-3xl">
+                <p className="font-display text-2xl font-bold text-[#f6f3ec] sm:text-3xl">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-xs leading-snug text-zinc-600 sm:text-sm">
+                <p className="mt-1 text-xs leading-snug text-zinc-400 sm:text-sm">
                   {stat.label}
                 </p>
               </div>
@@ -120,10 +113,19 @@ export function Hero({ onOpenPalette }: HeroProps) {
           </div>
         </div>
 
-        {/* Right Column: Clean Dark Visual Diary & Filmstrip Dock */}
+        {/* Right Column: Translucent Glass Visual Diary & Filmstrip */}
         <div className="lg:col-span-5">
           <div className="relative mx-auto max-w-md lg:max-w-none">
-            <div className="relative overflow-hidden rounded-3xl border border-zinc-900/15 bg-[#10121a] p-3 text-white shadow-2xl shadow-zinc-900/20">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-3xl opacity-30 blur-2xl"
+              style={{
+                background:
+                  'radial-gradient(circle at 35% 25%, var(--accent), transparent 65%)',
+              }}
+            />
+
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#181528]/85 p-3 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
               <div className="mb-2.5 flex items-center justify-between px-1.5">
                 <div className="flex items-center gap-2">
                   <Camera className="h-3.5 w-3.5 text-accent" />
@@ -141,7 +143,7 @@ export function Hero({ onOpenPalette }: HeroProps) {
 
               <a
                 href="#photography"
-                className="group relative block aspect-[4/3.6] overflow-hidden rounded-2xl border border-white/10 bg-[#08090e]"
+                className="group relative block aspect-[4/3.6] overflow-hidden rounded-2xl border border-white/10 bg-[#0e0c18]"
               >
                 <img
                   src={activeFrame.image}
@@ -165,7 +167,7 @@ export function Hero({ onOpenPalette }: HeroProps) {
                 </div>
               </a>
 
-              {/* Interactive 4-Frame Studio Filmstrip (zero text overlap!) */}
+              {/* 4-Frame Filmstrip Dock */}
               <div className="mt-2.5 grid grid-cols-4 gap-2">
                 {FEATURED_FRAMES.map((frame, idx) => {
                   const active = idx === frameIndex;

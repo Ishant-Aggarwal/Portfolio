@@ -11,11 +11,11 @@ function ProjectArtwork({ project }: { project: ProjectItem }) {
   const { primary, secondary, pattern } = project.visualTheme;
 
   return (
-    <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-zinc-900/10 bg-[#10131d]">
+    <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b16]">
       <div
-        className="absolute inset-0 opacity-35 transition-opacity duration-500 group-hover:opacity-55"
+        className="absolute inset-0 opacity-40 transition-opacity duration-500 group-hover:opacity-65"
         style={{
-          background: `radial-gradient(circle at 20% 25%, ${primary}48, transparent 55%), radial-gradient(circle at 85% 80%, ${secondary}38, transparent 55%)`,
+          background: `radial-gradient(circle at 20% 25%, ${primary}52, transparent 55%), radial-gradient(circle at 85% 80%, ${secondary}42, transparent 55%)`,
         }}
       />
 
@@ -49,7 +49,7 @@ function ProjectArtwork({ project }: { project: ProjectItem }) {
             </pattern>
           </defs>
           <rect width="400" height="180" fill={`url(#grid-${project.id})`} />
-          <rect x="64" y="34" width="272" height="112" rx="12" fill="#0d111a" stroke={primary} strokeOpacity="0.65" />
+          <rect x="64" y="34" width="272" height="112" rx="12" fill="#131022" stroke={primary} strokeOpacity="0.65" />
           <rect x="82" y="52" width="120" height="10" rx="5" fill={primary} fillOpacity="0.85" />
           <rect x="82" y="76" width="236" height="18" rx="6" fill="rgba(255,255,255,0.1)" />
           <rect x="82" y="104" width="180" height="18" rx="6" fill={secondary} fillOpacity="0.28" />
@@ -135,14 +135,14 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
       style={{
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
       }}
-      className="group relative flex flex-col justify-between rounded-3xl border border-zinc-900/10 bg-white p-5 shadow-sm transition-all duration-200 ease-out hover:border-zinc-900/20 hover:shadow-xl hover:shadow-zinc-900/10"
+      className="group relative flex flex-col justify-between rounded-3xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-200 ease-out hover:border-white/25 hover:bg-white/[0.06]"
     >
-      {/* Subtle warm cursor sheen */}
+      {/* Dynamic cursor sheen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(420px circle at ${tilt.glowX}% ${tilt.glowY}%, rgb(var(--accent-rgb) / 0.08), transparent 60%)`,
+          background: `radial-gradient(420px circle at ${tilt.glowX}% ${tilt.glowY}%, rgb(var(--accent-rgb) / 0.14), transparent 60%)`,
         }}
       />
 
@@ -151,15 +151,15 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
 
         <div className="mt-5 flex items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-xl font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-accent">
+            <h3 className="font-display text-xl font-bold tracking-tight text-[#f6f3ec] transition-colors group-hover:text-accent">
               {project.title}
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{project.tagline}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">{project.tagline}</p>
           </div>
         </div>
 
         {/* Metric Badge */}
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-zinc-900/10 bg-[#f6f4ef] px-3 py-1.5 font-mono text-xs font-medium text-zinc-800">
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-medium text-zinc-200">
           <Layers className="h-3.5 w-3.5 text-accent" />
           <span>{project.metrics}</span>
         </div>
@@ -169,7 +169,7 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[11px] text-zinc-700"
+              className="rounded-full bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
             >
               {tech}
             </span>
@@ -178,7 +178,7 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
       </div>
 
       {/* Footer Actions */}
-      <div className="relative z-10 mt-6 flex items-center justify-between border-t border-zinc-900/8 pt-4">
+      <div className="relative z-10 mt-6 flex items-center justify-between border-t border-white/10 pt-4">
         <button
           type="button"
           onClick={() => onInspect(project)}
@@ -195,7 +195,7 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title} GitHub profile`}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-900/12 bg-[#f6f4ef] text-zinc-700 transition-colors hover:border-accent hover:text-accent"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-zinc-300 transition-colors hover:border-accent hover:text-accent"
             >
               <Code2 className="h-4 w-4" />
             </a>
@@ -206,7 +206,7 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title} live demo`}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-900/12 bg-[#f6f4ef] text-zinc-700 transition-colors hover:border-accent hover:text-accent"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-zinc-300 transition-colors hover:border-accent hover:text-accent"
             >
               <ExternalLink className="h-4 w-4" />
             </a>

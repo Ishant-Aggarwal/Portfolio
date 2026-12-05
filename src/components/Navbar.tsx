@@ -9,10 +9,10 @@ interface NavbarProps {
 }
 
 const ACCENT_OPTIONS: { id: AccentTheme; label: string; color: string }[] = [
-  { id: 'terracotta', label: 'Terracotta', color: '#d9532f' },
-  { id: 'cobalt', label: 'Cobalt Blue', color: '#2563eb' },
-  { id: 'emerald', label: 'Botanical Green', color: '#059669' },
-  { id: 'amber', label: 'Desert Gold', color: '#d97706' },
+  { id: 'terracotta', label: 'Sunset Coral', color: '#ff6b4a' },
+  { id: 'cobalt', label: 'Electric Sky', color: '#38bdf8' },
+  { id: 'emerald', label: 'Aurora Mint', color: '#34d399' },
+  { id: 'amber', label: 'Amber Dusk', color: '#fbbf24' },
 ];
 
 const NAV_LINKS = [
@@ -38,8 +38,8 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
       <nav
         className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-white transition-all duration-300 ${
           scrolled
-            ? 'border-white/15 bg-[#0e1017]/95 shadow-2xl shadow-black/30 backdrop-blur-xl'
-            : 'border-black/15 bg-[#11131b]/95 shadow-lg shadow-black/15 backdrop-blur-md'
+            ? 'border-white/15 bg-[#161324]/90 shadow-2xl shadow-black/40 backdrop-blur-xl'
+            : 'border-white/10 bg-[#161324]/70 shadow-lg shadow-black/20 backdrop-blur-md'
         }`}
       >
         {/* Brand Monogram */}
@@ -59,7 +59,7 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
           </div>
         </a>
 
-        {/* Desktop Links (lg+ prevents crowding around ~850px tablets) */}
+        {/* Desktop Links */}
         <div className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
@@ -72,11 +72,10 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
           ))}
         </div>
 
-        {/* Right Controls: Theme Switcher + Command Palette */}
+        {/* Right Controls */}
         <div className="flex shrink-0 items-center gap-2">
-          {/* Interactive Studio Palette Dots */}
           <div
-            className="hidden items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2.5 py-1.5 sm:flex"
+            className="hidden items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-2.5 py-1.5 sm:flex"
             role="group"
             aria-label="Accent color switcher"
           >
@@ -88,12 +87,12 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
                   key={opt.id}
                   type="button"
                   onClick={() => onAccentChange(opt.id)}
-                  title={`Theme: ${opt.label}`}
+                  title={`Mood: ${opt.label}`}
                   aria-label={`Switch theme to ${opt.label}`}
                   aria-pressed={active}
                   className={`h-4 w-4 rounded-full transition-all duration-200 cursor-pointer ${
                     active
-                      ? 'scale-115 ring-2 ring-white ring-offset-2 ring-offset-[#11131b]'
+                      ? 'scale-115 ring-2 ring-white ring-offset-2 ring-offset-[#161324]'
                       : 'opacity-70 hover:opacity-100 hover:scale-110'
                   }`}
                   style={{ backgroundColor: opt.color }}
@@ -127,7 +126,7 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
 
       {/* Mobile / Tablet Drawer */}
       {mobileOpen && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/15 bg-[#0e1017]/95 p-4 text-white shadow-2xl backdrop-blur-xl lg:hidden">
+        <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/15 bg-[#161324]/95 p-4 text-white shadow-2xl backdrop-blur-xl lg:hidden">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
@@ -141,7 +140,7 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 sm:hidden">
-            <span className="font-mono text-xs text-zinc-400">Studio Accent</span>
+            <span className="font-mono text-xs text-zinc-400">Studio Mood</span>
             <div className="flex items-center gap-2">
               {ACCENT_OPTIONS.map((opt) => (
                 <button
@@ -150,7 +149,7 @@ export function Navbar({ accent, onAccentChange, onOpenPalette }: NavbarProps) {
                   onClick={() => onAccentChange(opt.id)}
                   aria-label={`Switch theme to ${opt.label}`}
                   className={`h-5 w-5 rounded-full ${
-                    accent === opt.id ? 'ring-2 ring-white ring-offset-2 ring-offset-[#0e1017]' : 'opacity-70'
+                    accent === opt.id ? 'ring-2 ring-white ring-offset-2 ring-offset-[#161324]' : 'opacity-70'
                   }`}
                   style={{ backgroundColor: opt.color }}
                 />

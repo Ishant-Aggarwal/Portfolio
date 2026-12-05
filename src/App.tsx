@@ -36,7 +36,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#f6f4ef] text-zinc-900">
+    <div className="bg-creative-canvas relative min-h-screen text-[#f6f3ec]">
       {hueEnabled && <CursorHueAura />}
 
       <Navbar
@@ -45,43 +45,18 @@ export function App() {
         onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      <main>
-        {/* Light Editorial Hero with Dark Visual Moodboard */}
-        <div className="bg-paper-studio">
-          <Hero onAccentChange={setAccent} onOpenPalette={() => setPaletteOpen(true)} />
-        </div>
-
-        {/* Dark Marquee Strip */}
+      <main className="relative z-10">
+        <Hero onAccentChange={setAccent} onOpenPalette={() => setPaletteOpen(true)} />
         <TechMarquee />
-
-        {/* Light Editorial Projects Band */}
-        <div className="bg-paper-studio">
-          <ProjectsSection onSelectProject={setSelectedProject} />
-        </div>
-
-        {/* Darkroom Photography Band */}
-        <div className="bg-darkroom-studio text-white">
-          <PhotographySection />
-        </div>
-
-        {/* Warm Stone Light Capabilities Bento Band */}
-        <div className="bg-[#efece4]">
-          <CapabilitiesSection />
-        </div>
-
-        {/* Dark Education & Leadership Band */}
-        <div className="bg-[#0d0f16] text-white">
-          <ExperienceSection />
-        </div>
-
-        {/* Light Studio Contact Band with Two-Tone Split Card */}
-        <div className="bg-paper-studio">
-          <ContactSection />
-        </div>
+        <ProjectsSection onSelectProject={setSelectedProject} />
+        <PhotographySection />
+        <CapabilitiesSection />
+        <ExperienceSection />
+        <ContactSection />
       </main>
 
-      <footer className="border-t border-white/10 bg-[#0b0d13] text-zinc-400">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs sm:flex-row sm:px-6">
+      <footer className="relative z-10 border-t border-white/10 bg-[#0d0b14]/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-400 sm:flex-row sm:px-6">
           <p className="font-mono">
             © {new Date().getFullYear()} {PORTFOLIO.profile.name} · Engineering &amp; Visuals (
             {PORTFOLIO.profile.instaHandle})

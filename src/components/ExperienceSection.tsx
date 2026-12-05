@@ -13,7 +13,7 @@ export function ExperienceSection() {
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
           04 // Education &amp; Leadership
         </p>
-        <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#f6f3ec] sm:text-5xl">
           Academics, activities &amp;{' '}
           <span className="font-serif text-accent font-normal italic">strengths.</span>
         </h2>
@@ -35,17 +35,19 @@ export function ExperienceSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedId(item.id)}
-                className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                className={`rounded-2xl border p-4 text-left backdrop-blur-md transition-all cursor-pointer ${
                   active
                     ? 'border-accent bg-accent-soft shadow-lg'
-                    : 'border-white/10 bg-[#0d1018]/70 hover:border-white/20 hover:bg-white/[0.04]'
+                    : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs text-accent">{item.period}</span>
                   <span className="font-mono text-[11px] text-zinc-400">{item.location}</span>
                 </div>
-                <p className="font-display mt-1.5 text-lg font-bold text-white">{item.title}</p>
+                <p className="font-display mt-1.5 text-lg font-bold text-[#f6f3ec]">
+                  {item.title}
+                </p>
                 <p className="text-sm text-zinc-300">{item.organization}</p>
               </button>
             );
@@ -53,10 +55,10 @@ export function ExperienceSection() {
         </div>
 
         {/* Right Detail Panel */}
-        <div className="rounded-2xl border border-white/12 bg-[#0d1018]/90 p-6 sm:p-8 lg:col-span-7">
+        <div className="rounded-3xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-md sm:p-8 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
             <div>
-              <h3 className="font-display text-2xl font-bold text-white">
+              <h3 className="font-display text-2xl font-bold text-[#f6f3ec]">
                 {activeItem.title}
               </h3>
               <p className="mt-1 text-sm font-medium text-accent">{activeItem.organization}</p>
@@ -93,7 +95,7 @@ export function ExperienceSection() {
             {activeItem.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-zinc-200"
+                className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 font-mono text-xs text-zinc-200"
               >
                 {tag}
               </span>

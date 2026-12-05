@@ -155,7 +155,7 @@ export function PhotographySection() {
           return (
             <article
               key={`${tab}-${photo.id}`}
-              className={`group relative overflow-hidden rounded-3xl border border-white/12 bg-[#131620] ${colSpanClass}`}
+              className={`group relative overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04] backdrop-blur-md ${colSpanClass}`}
             >
               <button
                 type="button"
