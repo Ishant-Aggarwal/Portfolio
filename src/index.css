@@ -150,10 +150,10 @@ body {
 @keyframes cat-trot {
   0%,
   100% {
-    transform: translateY(0px) rotate(-2deg);
+    transform: translateY(0px) scale(1.04, 0.95) rotate(3deg);
   }
   50% {
-    transform: translateY(-5px) rotate(2deg);
+    transform: translateY(-7px) scale(0.96, 1.05) rotate(6deg);
   }
 }
 
@@ -161,13 +161,103 @@ body {
   animation: cat-trot 0.28s ease-in-out infinite;
 }
 
+@keyframes chibi-paw-a {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(4px, -5px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(6px, 0px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(-3px, 1px) rotate(10deg);
+  }
+}
+
+@keyframes chibi-paw-b {
+  0%,
+  100% {
+    transform: translate(6px, 0px) rotate(-4deg);
+  }
+  25% {
+    transform: translate(-3px, 1px) rotate(10deg);
+  }
+  50% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  75% {
+    transform: translate(4px, -5px) rotate(-14deg);
+  }
+}
+
+.animate-paw-a {
+  transform-origin: 42px 84px;
+  animation: chibi-paw-a 0.28s linear infinite;
+}
+
+.animate-paw-b {
+  transform-origin: 68px 84px;
+  animation: chibi-paw-b 0.28s linear infinite;
+}
+
+@keyframes chibi-ear-bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.animate-ear-bounce {
+  animation: chibi-ear-bounce 0.28s ease-in-out infinite;
+}
+
+@keyframes chibi-spin-joy {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-12px) scale(1.08) rotate(-12deg);
+  }
+  70% {
+    transform: translateY(-8px) scale(1.06) rotate(12deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-chibi-spin {
+  animation: chibi-spin-joy 0.6s ease-in-out infinite;
+}
+
+@keyframes dust-puff {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-80%, -95%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-dust-puff {
+  animation: dust-puff 0.55s ease-out forwards;
+}
+
 @keyframes cat-hop {
   0%,
   100% {
-    transform: translateY(0px) scale(1);
+    transform: translateY(0px) scale(1.05, 0.94);
   }
   45% {
-    transform: translateY(-10px) scale(1.06, 0.96);
+    transform: translateY(-13px) scale(0.95, 1.07);
   }
 }
 
