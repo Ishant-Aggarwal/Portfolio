@@ -73,22 +73,22 @@ function ProjectArtwork({ project }: { project: ProjectItem }) {
       )}
 
       {pattern === 'terminal' && (
-        <div className="flex h-full flex-col justify-between p-4 font-mono text-[11px]">
+        <div className="flex h-full flex-col justify-between p-4 pt-12 font-mono text-[11px]">
           <div className="flex items-center justify-between text-zinc-400">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: primary }} />
-              shader.frag
+              {project.caseStudy.snippet.filename}
             </span>
-            <span style={{ color: secondary }}>60.0 FPS</span>
+            <span style={{ color: secondary }}>O(V + E)</span>
           </div>
-          <div className="space-y-1.5 text-zinc-300">
+          <div className="space-y-1 text-zinc-300">
             <p>
-              <span style={{ color: secondary }}>vec2</span> uv = gl_FragCoord.xy / u_res;
+              <span style={{ color: secondary }}>queue</span>&lt;int&gt; q; visited[s] = true;
             </p>
             <p>
-              <span style={{ color: primary }}>float</span> wave = sin(uv.x * 12.0 + u_time);
+              <span style={{ color: primary }}>while</span> (!q.empty()) traverse(adj);
             </p>
-            <p className="text-zinc-500">// interactive audio FFT displacement</p>
+            <p className="text-zinc-500">// trees, hashing &amp; graph analysis</p>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
             <div className="h-full w-3/4 rounded-full" style={{ backgroundColor: primary }} />
@@ -184,29 +184,33 @@ export function ProjectCard({ project, onInspect }: ProjectCardProps) {
           onClick={() => onInspect(project)}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-opacity hover:opacity-80 cursor-pointer"
         >
-          <span>Inspect Case Study</span>
+          <span>Inspect Details</span>
           <ArrowUpRight className="h-4 w-4" />
         </button>
 
         <div className="flex items-center gap-2">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} source code`}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
-          >
-            <Code2 className="h-4 w-4" />
-          </a>
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} live demo`}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
-          >
-            <ExternalLink className="h-4 w-4" />
-          </a>
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title} GitHub profile`}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+            >
+              <Code2 className="h-4 w-4" />
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title} live demo`}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+            >
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
         </div>
       </div>
     </article>

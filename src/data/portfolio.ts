@@ -1,24 +1,26 @@
 /**
  * ============================================================================
- * PORTFOLIO CONFIGURATION & CONTENT
+ * PORTFOLIO CONFIGURATION & CONTENT — ISHANT AGGARWAL
  * ============================================================================
- * Edit this single file to customize your name, role, bio, projects, skills,
- * experience, and contact links across the entire website.
+ * Edit this file to update personal details, projects, coursework, skills,
+ * and contact information across the entire website.
  */
 
 export type AccentTheme = 'lime' | 'cyan' | 'violet' | 'ember';
+
+export type ProjectCategory = 'Systems & Product' | 'Game Dev' | 'Algorithms & DSA';
 
 export interface ProjectItem {
   id: string;
   title: string;
   tagline: string;
-  category: 'Full-Stack' | 'AI & Systems' | 'Open Source' | 'UI Engineering';
+  category: ProjectCategory;
   year: string;
   featured?: boolean;
   metrics: string;
   stack: string[];
-  liveUrl: string;
-  repoUrl: string;
+  liveUrl?: string;
+  repoUrl?: string;
   visualTheme: {
     primary: string;
     secondary: string;
@@ -36,15 +38,15 @@ export interface ProjectItem {
   };
 }
 
-export interface ExperienceItem {
+export interface BackgroundItem {
   id: string;
-  role: string;
-  company: string;
+  title: string;
+  organization: string;
   period: string;
   location: string;
   summary: string;
   highlights: string[];
-  stack: string[];
+  tags: string[];
 }
 
 export interface CapabilityItem {
@@ -58,75 +60,87 @@ export interface CapabilityItem {
 
 export const PORTFOLIO = {
   profile: {
-    // Replace with your own name, brand handle, and details
-    name: 'Alex Mercer',
-    initials: 'AM',
-    handle: '@alexmercer.dev',
-    location: 'San Francisco / Remote',
-    availability: 'Available for select roles & collaborations',
-    email: 'hello@alexmercer.dev',
-    resumeUrl: '#contact',
-    roles: [
-      'Full-Stack Software Engineer',
-      'Distributed Systems Builder',
-      'Creative Technologist',
-      'Developer Experience Architect',
+    name: 'Ishant Aggarwal',
+    initials: 'IA',
+    handle: '@Ishant-Aggarwal',
+    location: 'New Delhi, India',
+    availability: 'Open to Software & AI/DS Internships',
+    email: 'ishantaqua123@gmail.com',
+    phone: '+91 8882570634',
+    languages: ['English', 'Hindi'],
+    softSkills: [
+      'Analytical Thinking',
+      'Problem Solving',
+      'Teamwork',
+      'Leadership',
+      'Communication',
+      'Time Management',
+      'Adaptability',
     ],
-    headlinePrefix: 'Engineering',
-    headlineHighlight: 'fast, tactile',
-    headlineSuffix: 'software that scales.',
-    bio: 'I design and build resilient web applications, developer tools, and interactive interfaces. Obsessed with sub-50ms latency, clean abstractions, and craft you can feel on every click.',
+    roles: [
+      'B.Tech AI & Data Science Student',
+      'C / C++ & DSA Problem Solver',
+      'Unity 2D Game Developer',
+      'Aspiring Software & AI Engineer',
+    ],
+    headlinePrefix: 'Building',
+    headlineHighlight: 'practical',
+    headlineSuffix: 'AI & software.',
+    bio: 'Second-year B.Tech AI & Data Science student at USAR, GGSIPU (CGPA: 9.68/10). Strong analytical problem-solver across C/C++, DSA, Unity, and collaborative engineering projects.',
     stats: [
-      { value: '5+', label: 'Years shipping production systems' },
-      { value: '30+', label: 'Products & open-source releases' },
-      { value: '99.98%', label: 'Uptime across edge workloads' },
+      { value: '9.68/10', label: 'Current CGPA (B.Tech AI & DS)' },
+      { value: '2nd Yr', label: 'USAR, GGSIPU (2025 – Present)' },
+      { value: 'C / C++', label: 'DSA, Unity & AI Fundamentals' },
     ],
     socials: [
-      { label: 'GitHub', url: 'https://github.com', handle: 'github.com/alexmercer' },
-      { label: 'LinkedIn', url: 'https://linkedin.com', handle: 'linkedin.com/in/alexmercer' },
-      { label: 'X / Twitter', url: 'https://x.com', handle: '@alexmercer_dev' },
+      {
+        label: 'LinkedIn',
+        url: 'https://www.linkedin.com/in/ishant-aggarwal-78b7b428a/',
+        handle: 'linkedin.com/in/ishant-aggarwal-78b7b428a',
+      },
+      {
+        label: 'GitHub',
+        url: 'https://github.com/Ishant-Aggarwal',
+        handle: 'github.com/Ishant-Aggarwal',
+      },
     ],
   },
 
   techStack: {
     rowOne: [
-      'TypeScript',
-      'React 19',
-      'Next.js',
-      'Node.js',
-      'Go',
-      'Rust',
-      'PostgreSQL',
-      'Redis',
-      'GraphQL',
-      'Tailwind CSS',
+      'C',
+      'C++',
+      'Python (Basic)',
+      'SQL (Basic)',
+      'Data Structures & Algorithms',
+      'Object-Oriented Programming',
+      'DBMS',
+      'Basic Machine Learning',
     ],
     rowTwo: [
-      'Docker',
-      'Kubernetes',
-      'AWS',
-      'Cloudflare Workers',
-      'WebSockets',
-      'WebGL / Canvas',
-      'Kafka',
-      'Terraform',
-      'Playwright',
-      'GitHub Actions',
+      'Unity',
+      'Git (Basic)',
+      'Computer Organization & Architecture',
+      'AI Fundamentals',
+      'Mathematics for AI',
+      'Probability & Statistics',
+      'Canva',
+      'Microsoft Excel / PowerPoint / Word',
     ],
   },
 
   projects: [
     {
-      id: 'pulseflow',
-      title: 'PulseFlow Engine',
-      tagline: 'Real-time distributed workflow orchestrator & live telemetry studio',
-      category: 'AI & Systems',
-      year: '2026',
+      id: 'yatrasymna',
+      title: 'YatraSymna — Vehicle Management & Tracking',
+      tagline:
+        'Prototype public transport vehicle management and tracking platform focused on fleet visibility and commuter experience.',
+      category: 'Systems & Product',
+      year: 'Prototype',
       featured: true,
-      metrics: '1.2M+ events/min · <18ms p99',
-      stack: ['TypeScript', 'Go', 'WebSockets', 'Redis Streams', 'React'],
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com',
+      metrics: 'Fleet Tracking · Commuter UX',
+      stack: ['System Design', 'Workflow Planning', 'Interface Design', 'Team Collaboration'],
+      repoUrl: 'https://github.com/Ishant-Aggarwal',
       visualTheme: {
         primary: '#a3e635',
         secondary: '#22d3ee',
@@ -134,140 +148,113 @@ export const PORTFOLIO = {
       },
       caseStudy: {
         problem:
-          'Engineering teams running multi-step background jobs had zero real-time visibility into DAG bottlenecks, retries, or worker saturation.',
+          'Public transport operations and daily commuters often lack a centralized, intuitive view of live vehicle locations, route progress, and fleet availability.',
         architecture:
-          'Built a Go ingestion daemon backed by Redis Streams and partitioned worker queues, streaming compacted state diffs over WebSockets to a 60fps React DAG canvas.',
+          'Collaborated with a project team to design the end-to-end concept, operational workflow, and unified dashboard interface bridging fleet operators and passengers.',
         highlights: [
-          'Zero-allocation binary frame parser reducing browser memory churn by 64%.',
-          'Deterministic replay mode lets engineers scrub through past execution graphs frame-by-frame.',
-          'Automatic backpressure shedding with adaptive consumer group scaling.',
+          'Designed a prototype public transport vehicle management and tracking application.',
+          'Planned core features including real-time vehicle tracking, route monitoring, fleet management, and commuter information.',
+          'Focused on improving operational efficiency and passenger experience through a centralized platform.',
+          'Collaborated with a team to develop the project concept, workflow, and interface.',
         ],
-        impact: 'Cut incident triage time from 25 minutes to under 90 seconds across 40+ microservices.',
+        impact:
+          'Produced a cohesive product workflow and interface blueprint connecting fleet telemetry with commuter-facing transit updates.',
         snippet: {
-          filename: 'stream-aggregator.ts',
-          code: `export function coalesceEvents(batch: SpanEvent[]): StatePatch[] {
-  const index = new Map<string, StatePatch>();
-  for (const ev of batch) {
-    index.set(ev.nodeId, { status: ev.status, latencyMs: ev.duration });
-  }
-  return Array.from(index.values());
+          filename: 'route-tracker.ts',
+          code: `interface VehicleTelemetry {
+  vehicleId: string;
+  routeCode: string;
+  nextStop: string;
+  etaMinutes: number;
+  status: 'on-route' | 'delayed' | 'idle';
+}
+
+export function getActiveFleetSummary(fleet: VehicleTelemetry[]) {
+  return fleet.filter((unit) => unit.status !== 'idle');
 }`,
         },
       },
     },
     {
-      id: 'kinetix-ui',
-      title: 'Kinetix Command UI',
-      tagline: 'Zero-dependency React primitives for keyboard-first web apps',
-      category: 'Open Source',
-      year: '2025',
+      id: 'infinite-runner',
+      title: 'Infinite Runner Game (Unity)',
+      tagline:
+        '2D infinite runner inspired by quantum wave-particle duality with dynamic state-switching gameplay mechanics.',
+      category: 'Game Dev',
+      year: 'Unity 2D',
       featured: true,
-      metrics: '4.8k ★ GitHub · 3.9kB gzipped',
-      stack: ['React', 'TypeScript', 'ARIA', 'CSS Transforms', 'Vitest'],
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com',
+      metrics: 'Wave-Particle Mechanics · 2D',
+      stack: ['Unity', '2D Physics', 'State Switching', 'Game Balancing', 'Visual Assets'],
+      repoUrl: 'https://github.com/Ishant-Aggarwal',
       visualTheme: {
         primary: '#22d3ee',
         secondary: '#a78bfa',
-        pattern: 'grid',
-      },
-      caseStudy: {
-        problem:
-          'Command palettes and fuzzy search menus in complex SaaS apps often break screen-reader focus or stutter past 2,000 items.',
-        architecture:
-          'Designed an accessible headless state machine with virtualized list rendering, scored fuzzy matching, and hardware-accelerated micro-spring transitions.',
-        highlights: [
-          'Full WAI-ARIA combobox compliance tested across NVDA, VoiceOver, and Playwright.',
-          'Sub-millisecond fuzzy scoring over 10,000+ indexed actions using bitmask prefiltering.',
-          'Tree-shakeable ESM bundle with zero runtime dependencies.',
-        ],
-        impact: 'Adopted by 120+ production developer tools and internal engineering portals.',
-        snippet: {
-          filename: 'fuzzy-score.ts',
-          code: `export function scoreAction(query: string, target: string): number {
-  let qi = 0, score = 0, streak = 0;
-  for (let ti = 0; ti < target.length && qi < query.length; ti++) {
-    if (target[ti].toLowerCase() === query[qi].toLowerCase()) {
-      streak++;
-      score += 10 + streak * 4;
-      qi++;
-    } else streak = 0;
-  }
-  return qi === query.length ? score : -1;
-}`,
-        },
-      },
-    },
-    {
-      id: 'velox-cloud',
-      title: 'Velox Edge KV',
-      tagline: 'Multi-region edge caching layer with instant cache-tag invalidation',
-      category: 'Full-Stack',
-      year: '2025',
-      metrics: '99.98% uptime · 12ms global TTFB',
-      stack: ['Next.js', 'Cloudflare Workers', 'PostgreSQL', 'Rust', 'Tailwind'],
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com',
-      visualTheme: {
-        primary: '#a78bfa',
-        secondary: '#fb923c',
         pattern: 'waves',
       },
       caseStudy: {
         problem:
-          'Global storefronts suffered stale read anomalies after CMS updates because regional caches purged asynchronously over minutes.',
+          'Standard 2D infinite runners rely on repetitive single-mode dodging, limiting mechanical depth and player expression.',
         architecture:
-          'Combined a Rust edge proxy with an optimistic versioned tag ledger replicated across 35 edge PoPs and a Next.js management console.',
+          'Built a 2D Unity runner where the player dynamically toggles between wave and particle states to interact differently with obstacles and terrain.',
         highlights: [
-          'Global tag invalidation propagates across edge regions in under 450ms.',
-          'Live cache-hit heatmap and query inspector built directly into the dashboard.',
-          'Drop-in SDK compatible with standard Fetch API cache headers.',
+          'Developed a 2D infinite runner inspired by wave-particle duality.',
+          'Designed core gameplay mechanics involving real-time switching between wave and particle states.',
+          'Implemented obstacle generation systems, difficulty balancing, and custom visual assets.',
         ],
-        impact: 'Reduced origin database read load by 82% while eliminating stale checkout pricing.',
+        impact:
+          'Blended a physics-inspired concept into fast, responsive 2D arcade gameplay with balanced obstacle pacing.',
         snippet: {
-          filename: 'edge-purge.ts',
-          code: `export async function purgeByTag(tag: string, regions: EdgeNode[]) {
-  const epoch = Date.now();
-  await Promise.allSettled(
-    regions.map((node) => node.bumpEpoch(tag, epoch))
-  );
-  return { tag, epoch, propagated: regions.length };
+          filename: 'QuantumStateController.cs',
+          code: `public enum QuantumState { Particle, Wave }
+
+public void ToggleQuantumState() {
+  currentState = currentState == QuantumState.Particle
+    ? QuantumState.Wave
+    : QuantumState.Particle;
+  ApplyStatePhysics(currentState);
 }`,
         },
       },
     },
     {
-      id: 'shader-lab',
-      title: 'Canvas Synth Lab',
-      tagline: 'Interactive generative shader & audio-reactive typography playground',
-      category: 'UI Engineering',
-      year: '2024',
-      metrics: '60fps WebGL2 · Instant URL sharing',
-      stack: ['TypeScript', 'WebGL2', 'GLSL', 'Web Audio API', 'Vite'],
-      liveUrl: 'https://example.com',
-      repoUrl: 'https://github.com',
+      id: 'dsa-cpp',
+      title: 'Algorithm & Data Structure Implementations',
+      tagline:
+        'From-scratch C and C++ implementations of searching, sorting, trees, hashing, and graph algorithms with complexity analysis.',
+      category: 'Algorithms & DSA',
+      year: 'C / C++',
+      featured: true,
+      metrics: 'Time & Space Complexity Analyzed',
+      stack: ['C', 'C++', 'Trees & Graphs', 'Hashing', 'Sorting & Searching'],
+      repoUrl: 'https://github.com/Ishant-Aggarwal',
       visualTheme: {
-        primary: '#fb923c',
+        primary: '#a78bfa',
         secondary: '#a3e635',
         pattern: 'terminal',
       },
       caseStudy: {
         problem:
-          'Creative developers prototyping GLSL shaders lacked a lightweight browser studio with live uniform sliders and shareable compressed presets.',
+          'Developing strong systems intuition requires implementing core data structures and algorithms directly in C/C++ and measuring their asymptotic behavior.',
         architecture:
-          'Engineered a sandboxed WebGL2 render pipeline with reactive uniform bindings, live FPS/frame-time profiler, and URL-hash preset serialization.',
+          'Structured clean C/C++ modules covering searching, sorting, binary/balanced trees, hash tables, and graph traversal algorithms.',
         highlights: [
-          'Real-time GLSL error diagnostics mapped directly to editor line gutters.',
-          'Export any frame as high-DPI PNG or self-contained React component.',
-          'Zero-latency Web Audio FFT analyzer driving shader displacement uniforms.',
+          'Implemented searching, sorting, trees, hashing, and graph algorithms using C and C++.',
+          'Analyzed algorithmic time and space complexities across best, average, and worst-case scenarios.',
+          'Applied structured problem-solving patterns to programming and coursework challenges.',
         ],
-        impact: 'Featured in weekly creative coding showcases with 18k+ shared shader presets.',
+        impact:
+          'Strengthened core computer science foundations in memory-aware C/C++ implementation and asymptotic analysis.',
         snippet: {
-          filename: 'uniform-bridge.ts',
-          code: `export function syncUniforms(gl: WebGL2RenderingContext, map: UniformMap) {
-  for (const [name, { loc, value }] of Object.entries(map)) {
-    if (typeof value === 'number') gl.uniform1f(loc, value);
-    else gl.uniform2fv(loc, value);
+          filename: 'graph_bfs.cpp',
+          code: `void bfs(int start, const vector<vector<int>>& adj, vector<bool>& visited) {
+  queue<int> q;
+  visited[start] = true;
+  q.push(start);
+  while (!q.empty()) {
+    int node = q.front(); q.pop();
+    for (int next : adj[node]) {
+      if (!visited[next]) { visited[next] = true; q.push(next); }
+    }
   }
 }`,
         },
@@ -277,87 +264,88 @@ export const PORTFOLIO = {
 
   capabilities: [
     {
-      id: 'arch',
-      label: '01 / ARCHITECTURE',
-      title: 'Full-Stack & Distributed Systems',
+      id: 'dsa',
+      label: '01 / LANGUAGES & DSA',
+      title: 'C, C++ & Algorithmic Problem Solving',
       description:
-        'Designing clean APIs, event-driven pipelines, and resilient data models that stay fast under real production load.',
-      metric: '<25ms API p95',
-      tags: ['Node.js', 'Go', 'PostgreSQL', 'Redis', 'Kafka'],
-    },
-    {
-      id: 'ui',
-      label: '02 / INTERFACE CRAFT',
-      title: 'Interactive UI & Design Systems',
-      description:
-        'Building tactile interfaces with fluid motion, keyboard-first workflows, and obsessive attention to accessibility.',
-      metric: '100 Lighthouse',
-      tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Motion', 'ARIA'],
-    },
-    {
-      id: 'infra',
-      label: '03 / CLOUD & DX',
-      title: 'Edge Infrastructure & Tooling',
-      description:
-        'Automating CI/CD, observability, and edge deployments so teams ship safely multiple times a day.',
-      metric: '10x Faster Deploys',
-      tags: ['Docker', 'Kubernetes', 'Cloudflare', 'Terraform', 'CI/CD'],
+        'Implementing searching, sorting, trees, hashing, and graph algorithms from scratch with clear time and space complexity analysis.',
+      metric: 'C · C++ · Python',
+      tags: ['C', 'C++', 'Data Structures', 'Algorithms', 'OOP'],
     },
     {
       id: 'ai',
-      label: '04 / APPLIED AI',
-      title: 'Agentic & Streaming Workflows',
+      label: '02 / AI & DATA SCIENCE',
+      title: 'AI Fundamentals & Math Foundations',
       description:
-        'Integrating LLMs, semantic search, and structured tool execution into reliable, observable product experiences.',
-      metric: 'Streaming UX',
-      tags: ['SSE / Streams', 'Embeddings', 'Eval Harnesses', 'Tool Use'],
+        'Building strong theoretical and practical foundations across Artificial Intelligence, Basic Machine Learning, DBMS, and Probability & Statistics.',
+      metric: '9.68 / 10 CGPA',
+      tags: ['AI Fundamentals', 'Basic ML', 'SQL / DBMS', 'Math for AI', 'Statistics'],
+    },
+    {
+      id: 'unity',
+      label: '03 / INTERACTIVE & PRODUCT',
+      title: 'Unity 2D & System Prototyping',
+      description:
+        'Designing interactive game mechanics and centralized product workflows—from wave-particle 2D runners to fleet tracking prototypes.',
+      metric: 'Unity · Prototypes',
+      tags: ['Unity', 'Gameplay Systems', 'Workflow Design', 'Canva', 'Git'],
+    },
+    {
+      id: 'teamwork',
+      label: '04 / LEADERSHIP & SOFT SKILLS',
+      title: 'Teamwork, Leadership & Communication',
+      description:
+        'Experienced in collaborating across multidisciplinary student teams, delivering technical presentations, and volunteering at university events.',
+      metric: 'English · Hindi',
+      tags: ['Analytical Thinking', 'Leadership', 'Communication', 'Time Management'],
     },
   ] satisfies CapabilityItem[],
 
-  experience: [
+  background: [
     {
-      id: 'exp-1',
-      role: 'Senior Software Engineer',
-      company: 'Aether Systems',
-      period: '2024 — Present',
-      location: 'San Francisco, CA',
+      id: 'edu',
+      title: 'B.Tech — Artificial Intelligence & Data Science',
+      organization: 'University School of Automation and Robotics (USAR), GGSIPU',
+      period: '2025 — Present',
+      location: 'New Delhi, India',
       summary:
-        'Leading core developer experience and real-time observability products for cloud-native engineering teams.',
+        'Second-year undergraduate maintaining a 9.68/10 CGPA while combining core computer science fundamentals with AI, data science, and practical software projects.',
       highlights: [
-        'Architected a live WebSocket telemetry workspace handling 15k+ concurrent dashboard sessions.',
-        'Led migration to a unified TypeScript + React 19 design system, cutting UI bundle size by 41%.',
-        'Mentored 6 engineers on API contracts, load testing, and zero-downtime schema migrations.',
+        'Academic standing: 9.68 / 10 CGPA across core engineering and AI coursework.',
+        'Relevant coursework: Data Structures & Algorithms, Computer Organization & Architecture, Artificial Intelligence Fundamentals, Database Management Systems.',
+        'Additional coursework: Object-Oriented Programming, Mathematics for AI, Probability & Statistics.',
       ],
-      stack: ['TypeScript', 'React', 'Go', 'PostgreSQL', 'Redis'],
+      tags: ['CGPA: 9.68/10', 'DSA', 'COA', 'AI Fundamentals', 'DBMS', 'OOP'],
     },
     {
-      id: 'exp-2',
-      role: 'Software Engineer',
-      company: 'NovaCommerce Labs',
-      period: '2022 — 2024',
-      location: 'Remote',
+      id: 'leadership',
+      title: 'Leadership & Campus Activities',
+      organization: 'USAR, GGSIPU Student Teams',
+      period: '2025 — Present',
+      location: 'New Delhi, India',
       summary:
-        'Built high-throughput storefront APIs, edge caching layers, and merchant analytics dashboards.',
+        'Active contributor to university operations, collaborative engineering builds, and technical presentations.',
       highlights: [
-        'Improved global checkout TTFB by 68% by introducing multi-region edge caching with tag invalidation.',
-        'Designed an interactive visual query builder used daily by 3,000+ merchant analysts.',
-        'Automated end-to-end regression suites with Playwright, slashing production UI bugs by 75%.',
+        'Volunteered during the university registration process, supporting incoming students and coordination.',
+        'Actively contributed to academic team projects and delivered technical presentations.',
+        'Experienced in collaborating with multidisciplinary student teams under project deadlines.',
       ],
-      stack: ['Next.js', 'Node.js', 'Cloudflare Workers', 'GraphQL', 'Playwright'],
+      tags: ['University Volunteering', 'Team Projects', 'Technical Presentations'],
     },
     {
-      id: 'exp-3',
-      role: 'Frontend & Creative Engineer',
-      company: 'Studio Kinetic',
-      period: '2020 — 2022',
-      location: 'Austin, TX',
+      id: 'skills-lang',
+      title: 'Soft Skills, Tools & Languages',
+      organization: 'Core Competencies & Communication',
+      period: 'Profile',
+      location: 'English · Hindi',
       summary:
-        'Crafted interactive product launches, WebGL experiences, and custom component libraries for tech startups.',
+        'Well-rounded technical toolkit paired with structured analytical thinking and bilingual communication.',
       highlights: [
-        'Delivered 14 bespoke web launches with custom SVG/Canvas animations and 98+ performance scores.',
-        'Built accessible interactive product demos that lifted trial signups by 32% on average.',
+        'Soft Skills: Analytical Thinking, Problem Solving, Teamwork, Leadership, Communication, Time Management, Adaptability.',
+        'Tools & Technologies: Unity, Git (Basic), Microsoft Excel, Microsoft PowerPoint, Microsoft Word, Canva.',
+        'Languages: Fluent in English and Hindi.',
       ],
-      stack: ['React', 'TypeScript', 'WebGL', 'Tailwind CSS', 'Vite'],
+      tags: ['English', 'Hindi', 'Unity', 'Git', 'Excel / PowerPoint', 'Canva'],
     },
-  ] satisfies ExperienceItem[],
+  ] satisfies BackgroundItem[],
 };

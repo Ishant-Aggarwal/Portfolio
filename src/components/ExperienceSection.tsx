@@ -1,35 +1,39 @@
 import { useState } from 'react';
-import { Briefcase, MapPin } from 'lucide-react';
+import { GraduationCap, MapPin } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 
 export function ExperienceSection() {
-  const [selectedId, setSelectedId] = useState(PORTFOLIO.experience[0].id);
-  const activeRole =
-    PORTFOLIO.experience.find((item) => item.id === selectedId) ?? PORTFOLIO.experience[0];
+  const [selectedId, setSelectedId] = useState(PORTFOLIO.background[0].id);
+  const activeItem =
+    PORTFOLIO.background.find((item) => item.id === selectedId) ?? PORTFOLIO.background[0];
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+    <section id="education" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
       <div>
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-          03 // Experience
+          03 // Education &amp; Leadership
         </p>
         <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          Where I&apos;ve shipped impact.
+          Academics, activities &amp; strengths.
         </h2>
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-12">
-        {/* Left Role Selector */}
-        <div className="flex flex-col gap-2.5 lg:col-span-5" role="tablist" aria-label="Work experience roles">
-          {PORTFOLIO.experience.map((exp) => {
-            const active = exp.id === activeRole.id;
+        {/* Left Selector */}
+        <div
+          className="flex flex-col gap-2.5 lg:col-span-5"
+          role="tablist"
+          aria-label="Education and leadership highlights"
+        >
+          {PORTFOLIO.background.map((item) => {
+            const active = item.id === activeItem.id;
             return (
               <button
-                key={exp.id}
+                key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedId(exp.id)}
+                onClick={() => setSelectedId(item.id)}
                 className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
                   active
                     ? 'border-accent bg-accent-soft shadow-lg'
@@ -37,11 +41,11 @@ export function ExperienceSection() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-accent">{exp.period}</span>
-                  <span className="font-mono text-[11px] text-zinc-400">{exp.location}</span>
+                  <span className="font-mono text-xs text-accent">{item.period}</span>
+                  <span className="font-mono text-[11px] text-zinc-400">{item.location}</span>
                 </div>
-                <p className="font-display mt-1.5 text-lg font-bold text-white">{exp.company}</p>
-                <p className="text-sm text-zinc-300">{exp.role}</p>
+                <p className="font-display mt-1.5 text-lg font-bold text-white">{item.title}</p>
+                <p className="text-sm text-zinc-300">{item.organization}</p>
               </button>
             );
           })}
@@ -52,42 +56,45 @@ export function ExperienceSection() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
             <div>
               <h3 className="font-display text-2xl font-bold text-white">
-                {activeRole.role}{' '}
-                <span className="text-accent">@ {activeRole.company}</span>
+                {activeItem.title}
               </h3>
+              <p className="mt-1 text-sm font-medium text-accent">{activeItem.organization}</p>
               <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Briefcase className="h-3.5 w-3.5 text-accent" />
-                  {activeRole.period}
+                  <GraduationCap className="h-3.5 w-3.5 text-accent" />
+                  {activeItem.period}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-accent" />
-                  {activeRole.location}
+                  {activeItem.location}
                 </span>
               </div>
             </div>
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-zinc-200 sm:text-base">
-            {activeRole.summary}
+            {activeItem.summary}
           </p>
 
           <ul className="mt-6 space-y-3">
-            {activeRole.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
+            {activeItem.highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300"
+              >
                 <span className="bg-accent mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
-                <span>{item}</span>
+                <span>{highlight}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-7 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-            {activeRole.stack.map((tech) => (
+            {activeItem.tags.map((tag) => (
               <span
-                key={tech}
+                key={tag}
                 className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-zinc-200"
               >
-                {tech}
+                {tag}
               </span>
             ))}
           </div>

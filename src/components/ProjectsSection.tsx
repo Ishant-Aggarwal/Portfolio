@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { PORTFOLIO, type ProjectItem } from '../data/portfolio';
+import { PORTFOLIO, type ProjectCategory, type ProjectItem } from '../data/portfolio';
 import { ProjectCard } from './ProjectCard';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-const CATEGORIES = ['All', 'Full-Stack', 'AI & Systems', 'Open Source', 'UI Engineering'] as const;
+const CATEGORIES: readonly ('All' | ProjectCategory)[] = [
+  'All',
+  'Systems & Product',
+  'Game Dev',
+  'Algorithms & DSA',
+];
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
 
   const filtered =
     activeCategory === 'All'
@@ -21,13 +26,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            01 // Selected Work
+            01 // Selected Projects
           </p>
           <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Builds that ship &amp; scale.
+            Projects &amp; builds.
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Hover cards for 3D tilt, filter by domain, or inspect architecture &amp; code highlights.
+            Hover cards for 3D tilt, filter by focus area, or inspect architecture and code highlights.
           </p>
         </div>
 
@@ -67,7 +72,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project) => (
           <ProjectCard key={project.id} project={project} onInspect={onSelectProject} />
         ))}

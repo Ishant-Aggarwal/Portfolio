@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 
 export function ContactSection() {
@@ -37,17 +37,17 @@ export function ContactSection() {
               04 // Get In Touch
             </p>
             <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Let&apos;s build something bold together.
+              Open to internships &amp; engineering builds.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Whether you&apos;re hiring for a founding/senior engineering role, need architecture help, or want to collaborate on a product launch — drop a note.
+              Looking for software development or AI &amp; Data Science internship opportunities where I can contribute strong analytical thinking, C/C++ problem solving, and collaborative energy.
             </p>
 
             {/* Copy Email Card */}
-            <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mt-6 space-y-2.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-accent" />
+                  <Mail className="h-4 w-4 shrink-0 text-accent" />
                   <span className="font-mono text-xs text-zinc-200 sm:text-sm">
                     {PORTFOLIO.profile.email}
                   </span>
@@ -70,10 +70,24 @@ export function ContactSection() {
                   )}
                 </button>
               </div>
+
+              <div className="flex flex-wrap items-center gap-4 border-t border-white/8 pt-3 font-mono text-xs text-zinc-300">
+                <a
+                  href={`tel:${PORTFOLIO.profile.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-1.5 hover:text-accent"
+                >
+                  <Phone className="h-3.5 w-3.5 text-accent" />
+                  <span>{PORTFOLIO.profile.phone}</span>
+                </a>
+                <span className="inline-flex items-center gap-1.5 text-zinc-400">
+                  <MapPin className="h-3.5 w-3.5 text-accent" />
+                  <span>{PORTFOLIO.profile.location}</span>
+                </span>
+              </div>
             </div>
 
             {/* Social Links */}
-            <div className="mt-6 space-y-2.5">
+            <div className="mt-5 space-y-2.5">
               {PORTFOLIO.profile.socials.map((social) => (
                 <a
                   key={social.label}
@@ -82,11 +96,11 @@ export function ContactSection() {
                   rel="noreferrer"
                   className="group flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3 text-sm transition-colors hover:border-white/20 hover:bg-white/[0.05]"
                 >
-                  <div>
+                  <div className="truncate pr-2">
                     <span className="font-semibold text-white">{social.label}</span>
                     <span className="ml-3 font-mono text-xs text-zinc-400">{social.handle}</span>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                 </a>
               ))}
             </div>
@@ -100,16 +114,16 @@ export function ContactSection() {
                   <Check className="h-5 w-5" />
                 </div>
                 <h3 className="font-display mt-5 text-2xl font-bold text-white">
-                  Message staged, {name}!
+                  Message ready, {name}!
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-200">
-                  Your message preview is ready. Connect this form to Formspree, Resend, or a custom API endpoint—or launch your email client directly below.
+                  Click below to open this message directly in your mail app addressed to {PORTFOLIO.profile.email}.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${PORTFOLIO.profile.email}?subject=${encodeURIComponent(
                       `Portfolio inquiry from ${name}`
-                    )}&body=${encodeURIComponent(message)}`}
+                    )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
                     className="bg-accent inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
                   >
                     <Mail className="h-4 w-4" />
@@ -145,7 +159,7 @@ export function ContactSection() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Jane Doe"
+                      placeholder="Recruiter / Collaborator Name"
                       className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-accent focus:outline-none"
                     />
                   </div>
@@ -159,7 +173,7 @@ export function ContactSection() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="jane@company.com"
+                      placeholder="you@company.com"
                       className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-accent focus:outline-none"
                     />
                   </div>
@@ -167,7 +181,7 @@ export function ContactSection() {
 
                 <div>
                   <label htmlFor="contact-message" className="block font-mono text-xs text-zinc-400">
-                    Project or Role Details
+                    Internship or Project Details
                   </label>
                   <textarea
                     id="contact-message"
@@ -175,7 +189,7 @@ export function ContactSection() {
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell me about what you're building, timeline, or role..."
+                    placeholder="Share internship role details, project ideas, or collaboration notes..."
                     className="mt-1.5 w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-accent focus:outline-none"
                   />
                 </div>
@@ -185,7 +199,7 @@ export function ContactSection() {
                   className="bg-accent shadow-accent-glow inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold transition-transform hover:-translate-y-0.5 cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  <span>Send Message</span>
+                  <span>Compose Message</span>
                 </button>
               </form>
             )}

@@ -14,13 +14,13 @@ interface InteractiveTerminalProps {
 }
 
 const INITIAL_LINES: TerminalLine[] = [
-  { id: 1, type: 'accent', text: `~ ${PORTFOLIO.profile.handle} v2.6 — interactive shell` },
+  { id: 1, type: 'accent', text: `~ ${PORTFOLIO.profile.handle} — interactive shell` },
   { id: 2, type: 'output', text: 'Type "help" or click a command chip below to explore.' },
   { id: 3, type: 'input', text: 'whoami' },
   {
     id: 4,
     type: 'output',
-    text: `${PORTFOLIO.profile.name} — ${PORTFOLIO.profile.roles[0]} (${PORTFOLIO.profile.location})`,
+    text: `${PORTFOLIO.profile.name} — B.Tech AI & DS @ USAR, GGSIPU (CGPA 9.68/10)`,
   },
 ];
 
@@ -67,9 +67,10 @@ export function InteractiveTerminal({ onAccentChange, onJumpTo }: InteractiveTer
       case 'help':
         output.push(
           { type: 'accent', text: 'Available commands:' },
-          { type: 'output', text: '  whoami            → role, location & status' },
-          { type: 'output', text: '  skills            → core engineering stack' },
-          { type: 'output', text: '  projects          → jump to featured builds' },
+          { type: 'output', text: '  whoami            → education, CGPA & status' },
+          { type: 'output', text: '  skills            → languages, tools & core CS' },
+          { type: 'output', text: '  projects          → jump to selected projects' },
+          { type: 'output', text: '  education         → jump to academics & activities' },
           { type: 'output', text: '  theme <color>     → lime | cyan | violet | ember' },
           { type: 'output', text: '  contact           → jump to contact section' },
           { type: 'output', text: '  clear             → reset terminal' }
@@ -77,30 +78,38 @@ export function InteractiveTerminal({ onAccentChange, onJumpTo }: InteractiveTer
         break;
       case 'whoami':
         output.push(
-          { type: 'accent', text: `${PORTFOLIO.profile.name} (${PORTFOLIO.profile.handle})` },
-          { type: 'output', text: `Status: ${PORTFOLIO.profile.availability}` },
-          { type: 'output', text: `Location: ${PORTFOLIO.profile.location}` }
+          { type: 'accent', text: `${PORTFOLIO.profile.name} (${PORTFOLIO.profile.location})` },
+          { type: 'output', text: 'B.Tech AI & Data Science · USAR, GGSIPU · CGPA 9.68/10' },
+          { type: 'output', text: `Status: ${PORTFOLIO.profile.availability}` }
         );
         break;
       case 'skills':
         output.push(
-          { type: 'accent', text: 'Core Stack:' },
-          { type: 'output', text: PORTFOLIO.techStack.rowOne.slice(0, 6).join(' · ') },
-          { type: 'output', text: PORTFOLIO.techStack.rowTwo.slice(0, 5).join(' · ') }
+          { type: 'accent', text: 'Technical Skills & Coursework:' },
+          { type: 'output', text: 'Languages: C, C++, Python (Basic), SQL (Basic)' },
+          { type: 'output', text: 'Tools: Unity, Git (Basic), Excel, PowerPoint, Word, Canva' },
+          { type: 'output', text: 'Core: DSA, OOP, DBMS, Basic ML, Problem Solving' }
         );
         break;
       case 'projects':
         output.push({
           type: 'accent',
-          text: `Loaded ${PORTFOLIO.projects.length} featured builds → scrolling to #projects`,
+          text: `Loaded ${PORTFOLIO.projects.length} projects → scrolling to #projects`,
         });
         onJumpTo('projects');
         break;
-      case 'contact':
+      case 'education':
         output.push({
           type: 'accent',
-          text: `Email: ${PORTFOLIO.profile.email} → scrolling to #contact`,
+          text: 'B.Tech AI & DS (CGPA 9.68/10) → scrolling to #education',
         });
+        onJumpTo('education');
+        break;
+      case 'contact':
+        output.push(
+          { type: 'accent', text: `Email: ${PORTFOLIO.profile.email} · ${PORTFOLIO.profile.phone}` },
+          { type: 'output', text: 'Scrolling to #contact...' }
+        );
         onJumpTo('contact');
         break;
       case 'theme': {

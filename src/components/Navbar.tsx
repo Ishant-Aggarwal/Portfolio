@@ -16,9 +16,9 @@ const ACCENT_OPTIONS: { id: AccentTheme; label: string; color: string }[] = [
 ];
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#projects' },
-  { label: 'Craft', href: '#capabilities' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#capabilities' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
 

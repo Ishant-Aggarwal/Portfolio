@@ -1,20 +1,20 @@
-import { Cpu, Gauge, Globe, Sparkles } from 'lucide-react';
+import { Cpu, Gamepad2, Sparkles, Users } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 
-const ICONS = [Cpu, Sparkles, Globe, Gauge];
+const ICONS = [Cpu, Sparkles, Gamepad2, Users];
 
 export function CapabilitiesSection() {
   return (
     <section id="capabilities" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
       <div className="max-w-2xl">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-          02 // Engineering Craft
+          02 // Skills &amp; Foundations
         </p>
         <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          From bare metal APIs to 60fps pixels.
+          Analytical fundamentals meet hands-on building.
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-          I bridge systems engineering and product design so performance and user delight reinforce each other.
+          Combining C/C++ problem solving, AI &amp; Data Science coursework, Unity 2D development, and collaborative team execution.
         </p>
       </div>
 
