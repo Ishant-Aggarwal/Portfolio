@@ -71,8 +71,8 @@ export function CursorHueAura() {
 
       if (glowRef.current) {
         glowRef.current.style.background = `
-          radial-gradient(460px circle at ${current.x}px ${current.y}px, hsla(${hue.toFixed(0)}, 92%, 58%, 0.18), transparent 62%),
-          radial-gradient(240px circle at ${current.x + 28}px ${current.y - 24}px, hsla(${hue2.toFixed(0)}, 95%, 62%, 0.14), transparent 65%)
+          radial-gradient(500px circle at ${current.x}px ${current.y}px, hsla(${hue.toFixed(0)}, 92%, 58%, 0.24), transparent 62%),
+          radial-gradient(270px circle at ${current.x + 28}px ${current.y - 24}px, hsla(${hue2.toFixed(0)}, 95%, 62%, 0.16), transparent 65%)
         `;
       }
 
@@ -118,12 +118,12 @@ export function CursorHueAura() {
       <div
         ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
+        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
       />
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-30"
+        className="pointer-events-none fixed inset-0 z-0"
       />
     </>
   );

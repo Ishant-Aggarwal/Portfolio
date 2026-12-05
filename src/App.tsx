@@ -36,7 +36,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="bg-creative-canvas relative min-h-screen text-[#f6f3ec]">
+    <div className="bg-creative-canvas relative isolate min-h-screen text-[#f6f3ec]">
       {hueEnabled && <CursorHueAura />}
 
       <Navbar

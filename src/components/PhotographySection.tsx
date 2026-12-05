@@ -54,7 +54,7 @@ export function PhotographySection() {
         {/* Single-Row Gallery Controls */}
         <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
           <div
-            className="flex flex-wrap items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] p-1 sm:flex-nowrap"
+            className="flex flex-wrap items-center gap-1 rounded-full border border-white/12 bg-[#181528]/95 p-1 shadow-lg sm:flex-nowrap"
             role="tablist"
             aria-label="Filter photography frames"
           >

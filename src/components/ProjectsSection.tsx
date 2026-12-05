@@ -39,7 +39,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
         {/* Frosted Filter Tabs */}
         <div
-          className="flex flex-wrap gap-1 rounded-full border border-white/12 bg-white/[0.04] p-1 backdrop-blur-md"
+          className="flex flex-wrap gap-1 rounded-full border border-white/12 bg-[#181528]/95 p-1 shadow-lg"
           role="tablist"
           aria-label="Filter projects by category"
         >
