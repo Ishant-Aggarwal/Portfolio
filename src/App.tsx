@@ -13,6 +13,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { CommandPalette } from './components/CommandPalette';
 import { CursorHueAura } from './components/CursorHueAura';
 import { InteractiveCat } from './components/InteractiveCat';
+import { LunarBackdrop, LunarDivider } from './components/LunarElements';
 
 export function App() {
   const [accent, setAccent] = useState<AccentTheme>('terracotta');
@@ -37,6 +38,7 @@ export function App() {
 
   return (
     <div className="bg-creative-canvas relative isolate min-h-screen text-[#f6f3ec]">
+      <LunarBackdrop />
       {hueEnabled && <CursorHueAura />}
 
       <Navbar
@@ -49,7 +51,9 @@ export function App() {
         <Hero onAccentChange={setAccent} onOpenPalette={() => setPaletteOpen(true)} />
         <TechMarquee />
         <ProjectsSection onSelectProject={setSelectedProject} />
+        <LunarDivider />
         <PhotographySection />
+        <LunarDivider />
         <CapabilitiesSection />
         <ExperienceSection />
         <ContactSection />

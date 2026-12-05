@@ -1,7 +1,7 @@
-import { Cpu, Gamepad2, Sparkles, Users } from 'lucide-react';
+import { Cpu, Gamepad2, Mic, Sparkles } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 
-const ICONS = [Cpu, Sparkles, Gamepad2, Users];
+const ICONS = [Cpu, Sparkles, Gamepad2, Mic];
 
 export function CapabilitiesSection() {
   return (
@@ -15,7 +15,7 @@ export function CapabilitiesSection() {
           <span className="font-serif text-accent font-normal italic">visual design.</span>
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-          Combining C/C++ problem solving, AI &amp; Data Science coursework, Unity 2D development, and collaborative team execution.
+          Combining C/C++ problem solving, AI &amp; Data Science coursework, Unity 2D development, and live stage anchoring.
         </p>
       </div>
 

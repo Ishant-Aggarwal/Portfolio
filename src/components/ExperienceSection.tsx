@@ -11,11 +11,11 @@ export function ExperienceSection() {
     <section id="education" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
       <div>
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-          04 // Education &amp; Leadership
+          04 // Education, Anchoring &amp; Leadership
         </p>
         <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#f6f3ec] sm:text-5xl">
-          Academics, activities &amp;{' '}
-          <span className="font-serif text-accent font-normal italic">strengths.</span>
+          Academics, stage &amp;{' '}
+          <span className="font-serif text-accent font-normal italic">leadership.</span>
         </h2>
       </div>
 

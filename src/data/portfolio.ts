@@ -98,6 +98,7 @@ export const PORTFOLIO = {
     roles: [
       'B.Tech AI & Data Science Student',
       'Visual Storyteller (@picsbyishant)',
+      'Stage Anchor & Event Host',
       'C / C++ & DSA Problem Solver',
       'Unity 2D & Product Builder',
     ],
@@ -430,12 +431,18 @@ public void ToggleQuantumState() {
     },
     {
       id: 'teamwork',
-      label: '04 / LEADERSHIP & SOFT SKILLS',
-      title: 'Teamwork, Leadership & Communication',
+      label: '04 / ANCHORING & LEADERSHIP',
+      title: 'Stage Anchoring, Leadership & Teamwork',
       description:
-        'Experienced in collaborating across multidisciplinary student teams, delivering technical presentations, and volunteering at university events.',
-      metric: 'English · Hindi',
-      tags: ['Analytical Thinking', 'Leadership', 'Communication', 'Time Management'],
+        'Stage anchor and host for flagship college events including Elysian 2.0, Afsana 2026, Mulaqaat 2026, Orientations of Clubs, and SIC Inauguration—paired with technical presentations.',
+      metric: 'Stage Anchor · Host',
+      tags: [
+        'Elysian 2.0',
+        'Afsana 2026',
+        'Mulaqaat 2026',
+        'Orientations of Clubs',
+        'SIC Inauguration',
+      ],
     },
   ] satisfies CapabilityItem[],
 
@@ -454,6 +461,27 @@ public void ToggleQuantumState() {
         'Additional coursework: Object-Oriented Programming, Mathematics for AI, Probability & Statistics.',
       ],
       tags: ['CGPA: 9.68/10', 'DSA', 'COA', 'AI Fundamentals', 'DBMS', 'OOP'],
+    },
+    {
+      id: 'anchoring',
+      title: 'Stage Anchor & Event Host',
+      organization: 'Elysian 2.0 · Afsana 2026 · Mulaqaat 2026 · SIC',
+      period: '2025 — 2026',
+      location: 'USAR, GGSIPU · New Delhi',
+      summary:
+        'Anchored and hosted flagship university cultural fests, club orientations, and inaugural ceremonies—keeping live stage flow energetic, clear, and engaging.',
+      highlights: [
+        'Stage anchor for flagship cultural & student events including Elysian 2.0 and Afsana 2026.',
+        'Hosted Mulaqaat 2026 and Orientations of Clubs, guiding live segments and welcoming incoming student cohorts.',
+        'Anchored the SIC Inauguration ceremony alongside faculty and student organizing committees.',
+      ],
+      tags: [
+        'Elysian 2.0',
+        'Afsana 2026',
+        'Mulaqaat 2026',
+        'Orientations of Clubs',
+        'SIC Inauguration',
+      ],
     },
     {
       id: 'leadership',

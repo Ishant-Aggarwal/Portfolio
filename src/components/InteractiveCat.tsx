@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Moon, Sparkles, X } from 'lucide-react';
 
 type CatMood = 'awake' | 'happy' | 'play' | 'nap';
@@ -15,9 +15,9 @@ interface TrailEffect {
 const PET_QUIPS = [
   'purr~ ♡',
   'exploring @picsbyishant 📸',
-  '9.68 CGPA energy ✨',
+  'stage anchor mode 🎤',
   'click anywhere to see me trot!',
-  'C++ & Unity mode 🎮',
+  '9.68 CGPA energy ✨',
 ];
 
 const ACTION_QUIPS: Record<SpotAction, string[]> = {
@@ -28,18 +28,29 @@ const ACTION_QUIPS: Record<SpotAction, string[]> = {
 };
 
 const ACTIONS: SpotAction[] = ['pounce', 'hearts', 'inspect', 'spark'];
-
-function getHomePos() {
-  if (typeof window === 'undefined') return { x: 1120, y: 640 };
-  return {
-    x: Math.max(24, window.innerWidth - 122),
-    y: Math.max(96, window.innerHeight - 136),
-  };
-}
+const CAT_WIDTH = 102;
+const CAT_HEIGHT = 98;
 
 export function InteractiveCat() {
   const catBtnRef = useRef<HTMLButtonElement>(null);
-  const [pos, setPos] = useState(getHomePos);
+  const dockRef = useRef<HTMLDivElement>(null);
+
+  const getHomePos = useCallback(() => {
+    if (typeof window === 'undefined') return { x: 1120, y: 636 };
+    if (dockRef.current) {
+      const rect = dockRef.current.getBoundingClientRect();
+      return {
+        x: Math.round(rect.left + rect.width / 2 - CAT_WIDTH / 2),
+        y: Math.round(rect.top - CAT_HEIGHT - 2),
+      };
+    }
+    return {
+      x: Math.max(24, window.innerWidth - 130),
+      y: Math.max(96, window.innerHeight - 144),
+    };
+  }, []);
+
+  const [pos, setPos] = useState(() => getHomePos());
   const posRef = useRef(pos);
   const targetRef = useRef(pos);
   const phaseRef = useRef<RoamPhase>('idle');
@@ -91,6 +102,21 @@ export function InteractiveCat() {
     }, ttl);
   };
 
+  // Sync exact dock-aligned home position on mount and resize
+  useEffect(() => {
+    const syncHome = () => {
+      if (phaseRef.current === 'idle') {
+        const home = getHomePos();
+        posRef.current = home;
+        targetRef.current = home;
+        setPos(home);
+      }
+    };
+    syncHome();
+    window.addEventListener('resize', syncHome);
+    return () => window.removeEventListener('resize', syncHome);
+  }, [getHomePos, minimized]);
+
   useEffect(() => {
     quipTimeout.current = window.setTimeout(() => setQuip(null), 4000);
     return () => {
@@ -107,20 +133,6 @@ export function InteractiveCat() {
       window.setTimeout(() => setBlinking(false), 140);
     }, 4000);
     return () => clearInterval(blinkInterval);
-  }, []);
-
-  // Keep home anchor updated on viewport resize
-  useEffect(() => {
-    const onResize = () => {
-      if (phaseRef.current === 'idle') {
-        const home = getHomePos();
-        posRef.current = home;
-        targetRef.current = home;
-        setPos(home);
-      }
-    };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   // Track pointer for eye movement + laser dot
@@ -148,7 +160,7 @@ export function InteractiveCat() {
     return () => window.removeEventListener('pointermove', onPointerMove);
   }, [mood]);
 
-  // Listen to page clicks: cat runs over, animates an action, and returns home
+  // Listen to page clicks: cat runs over, animates an action, and returns cleanly home
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
       if (minimized || mood === 'nap') return;
@@ -157,8 +169,8 @@ export function InteractiveCat() {
 
       const clickX = e.clientX;
       const clickY = e.clientY;
-      const clampedX = Math.min(Math.max(16, clickX - 52), window.innerWidth - 118);
-      const clampedY = Math.min(Math.max(84, clickY - 72), window.innerHeight - 122);
+      const clampedX = Math.min(Math.max(16, clickX - CAT_WIDTH / 2), window.innerWidth - CAT_WIDTH - 16);
+      const clampedY = Math.min(Math.max(84, clickY - CAT_HEIGHT * 0.72), window.innerHeight - CAT_HEIGHT - 24);
 
       if (actTimeout.current) {
         clearTimeout(actTimeout.current);
@@ -180,7 +192,7 @@ export function InteractiveCat() {
     return () => window.removeEventListener('click', onDocumentClick);
   }, [minimized, mood]);
 
-  // Smooth rAF travel loop with dust puffs while trotting
+  // Smooth rAF travel loop
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
@@ -197,7 +209,6 @@ export function InteractiveCat() {
         const dist = Math.hypot(dx, dy);
         const speed = 540;
 
-        // Emit soft dust puffs every ~140ms while scurrying
         if (now - lastDustTime.current > 140 && dist > 30) {
           lastDustTime.current = now;
           spawnTrail(posRef.current.x + 50, posRef.current.y + 88, 'dust', 550);
@@ -232,6 +243,7 @@ export function InteractiveCat() {
               setFacing(home.x < posRef.current.x ? -1 : 1);
             }, 1300);
           } else {
+            // Arrived cleanly at exact dock-aligned home coordinates
             phaseRef.current = 'idle';
             setPhase('idle');
             setFacing(1);
@@ -254,7 +266,7 @@ export function InteractiveCat() {
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [getHomePos]);
 
   const handlePet = () => {
     if (mood === 'nap') {
@@ -370,22 +382,26 @@ export function InteractiveCat() {
         )
       )}
 
-      {/* Roaming Chibi Ginger-White Cat */}
+      {/* Fixed-Size Cat Box: speech bubble is absolute so showing/hiding NEVER shifts (x, y)! */}
       <div
         data-cat-ui="true"
-        className={`fixed left-0 top-0 z-40 flex flex-col ${
-          phase === 'idle' ? 'items-end' : 'items-center'
-        } ${isTraveling ? 'pointer-events-none' : ''}`}
+        className={`fixed left-0 top-0 z-40 h-[98px] w-[102px] ${
+          isTraveling ? 'pointer-events-none' : ''
+        }`}
         style={{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }}
       >
-        {/* Speech Bubble (right-aligned at home so it never clips viewport right edge) */}
+        {/* Absolute Speech Bubble above the cat */}
         {quip && (
-          <div className="mb-1 whitespace-nowrap rounded-2xl border border-white/15 bg-[#161324]/95 px-3 py-1 font-mono text-[11px] font-medium text-white shadow-xl backdrop-blur-md">
+          <div
+            className={`pointer-events-none absolute bottom-full mb-1.5 whitespace-nowrap rounded-2xl border border-white/15 bg-[#161324]/95 px-3 py-1 font-mono text-[11px] font-medium text-white shadow-xl backdrop-blur-md ${
+              phase === 'idle' ? 'right-0' : 'left-1/2 -translate-x-1/2'
+            }`}
+          >
             {quip}
           </div>
         )}
 
-        <div className="group relative flex flex-col items-center">
+        <div className="group relative h-full w-full">
           {/* Floating Hearts */}
           <div className="pointer-events-none absolute -top-4 inset-x-0 flex justify-center">
             {hearts.map((id) => (
@@ -407,14 +423,14 @@ export function InteractiveCat() {
             </button>
           )}
 
-          {/* Chibi Ginger-and-White Cat SVG matching reference */}
+          {/* Chibi Ginger-and-White Cat SVG */}
           <button
             ref={catBtnRef}
             type="button"
             onClick={handlePet}
             aria-label="Pet interactive companion cat"
             title="Click to pet me, or click anywhere on the page!"
-            className={`relative cursor-pointer select-none focus:outline-none ${bodyAnimClass} ${
+            className={`relative block h-full w-full cursor-pointer select-none focus:outline-none ${bodyAnimClass} ${
               !isTraveling && !isActing
                 ? 'transition-transform duration-200 hover:scale-105 active:scale-95'
                 : ''
@@ -450,12 +466,11 @@ export function InteractiveCat() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {/* Tail stripes */}
                 <path d="M96 65 L103 64" stroke="#df9143" strokeWidth="3.2" strokeLinecap="round" />
                 <path d="M95 73 L102 74" stroke="#df9143" strokeWidth="3.2" strokeLinecap="round" />
               </g>
 
-              {/* Main Plump Peanut Silhouette (Creamy White Base) */}
+              {/* Main Plump Peanut Silhouette */}
               <path
                 d="M 27 25
                    C 27 12, 39 14, 46 25
@@ -492,7 +507,7 @@ export function InteractiveCat() {
               <path d="M51 24 L51 32" stroke="#df9143" strokeWidth="3.6" strokeLinecap="round" />
               <path d="M61 24 L61 32" stroke="#df9143" strokeWidth="3.6" strokeLinecap="round" />
 
-              {/* Soft Peach Inner Ears (bounce slightly when running) */}
+              {/* Inner Ears */}
               <g className={isTraveling ? 'animate-ear-bounce' : ''}>
                 <path d="M31 32 C 30 23, 35 21, 40 28 Z" fill="#f9d8c6" />
                 <path d="M81 32 C 82 23, 77 21, 72 28 Z" fill="#f9d8c6" />
@@ -502,7 +517,7 @@ export function InteractiveCat() {
               <path d="M24 74 C 31 74, 33 84, 26 88 C 23 84, 23 78, 24 74 Z" fill="#f7c17a" />
               <path d="M88 74 C 81 74, 79 84, 86 88 C 89 84, 89 78, 88 74 Z" fill="#f7c17a" />
 
-              {/* Bold Chibi Black Silhouette Outline */}
+              {/* Bold Chibi Black Outline */}
               <path
                 d="M 27 25
                    C 27 12, 39 14, 46 25
@@ -549,11 +564,9 @@ export function InteractiveCat() {
 
               {/* Face Group */}
               <g style={{ transform: headTilt, transformOrigin: '56px 50px', transition: 'transform 140ms ease-out' }}>
-                {/* Cheek Blushes */}
                 <ellipse cx="34" cy="56" rx="5.5" ry="3.8" fill="#fdd8c5" />
                 <ellipse cx="78" cy="56" rx="5.5" ry="3.8" fill="#fdd8c5" />
 
-                {/* Big Chibi Button Eyes */}
                 {mood === 'nap' ? (
                   <>
                     <path d="M36 51 Q 41 54, 46 51" stroke="#141414" strokeWidth="3.2" strokeLinecap="round" />
@@ -583,13 +596,11 @@ export function InteractiveCat() {
                       r={mood === 'play' ? 5.8 : 5.2}
                       fill="#141414"
                     />
-                    {/* Subtle glossy catchlight */}
                     <circle cx={39.5 + eyeOffset.x * facing} cy={48.2 + eyeOffset.y} r="1.4" fill="#ffffff" fillOpacity="0.9" />
                     <circle cx={69.5 + eyeOffset.x * facing} cy={48.2 + eyeOffset.y} r="1.4" fill="#ffffff" fillOpacity="0.9" />
                   </>
                 )}
 
-                {/* Tiny Pink Nose + Cute ':3' Mouth */}
                 <ellipse cx="56" cy="52" rx="2.4" ry="1.4" fill="#f4b4a8" />
                 <path
                   d="M49 56 Q 52.5 60, 56 55 Q 59.5 60, 63 55"
@@ -600,7 +611,6 @@ export function InteractiveCat() {
                   fill="none"
                 />
 
-                {/* Bold Whiskers */}
                 <path d="M12 48 L24 50 M13 55 L24 54" stroke="#141414" strokeWidth="3" strokeLinecap="round" />
                 <path d="M100 48 L88 50 M99 55 L88 54" stroke="#141414" strokeWidth="3" strokeLinecap="round" />
               </g>
@@ -611,6 +621,7 @@ export function InteractiveCat() {
 
       {/* Home Corner Mode Dock */}
       <div
+        ref={dockRef}
         data-cat-ui="true"
         className="fixed bottom-4 right-5 z-40 flex items-center gap-1 rounded-full border border-white/15 bg-[#161324]/95 p-1 text-[10px] shadow-lg backdrop-blur-md"
       >

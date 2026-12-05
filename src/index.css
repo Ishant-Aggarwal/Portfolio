@@ -283,6 +283,26 @@ body {
   animation: float-up-fade 1.1s ease-out forwards;
 }
 
+@keyframes lunar-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+.animate-twinkle {
+  animation: lunar-twinkle 4.2s ease-in-out infinite;
+}
+
+.animate-twinkle-slow {
+  animation: lunar-twinkle 6.5s ease-in-out infinite;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
