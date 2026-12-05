@@ -1,0 +1,68 @@
+import { Cpu, Gauge, Globe, Sparkles } from 'lucide-react';
+import { PORTFOLIO } from '../data/portfolio';
+
+const ICONS = [Cpu, Sparkles, Globe, Gauge];
+
+export function CapabilitiesSection() {
+  return (
+    <section id="capabilities" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+      <div className="max-w-2xl">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          02 // Engineering Craft
+        </p>
+        <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          From bare metal APIs to 60fps pixels.
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          I bridge systems engineering and product design so performance and user delight reinforce each other.
+        </p>
+      </div>
+
+      <div className="mt-12 grid gap-5 md:grid-cols-2">
+        {PORTFOLIO.capabilities.map((cap, idx) => {
+          const Icon = ICONS[idx % ICONS.length];
+          return (
+            <div
+              key={cap.id}
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d1018]/90 p-6 transition-all duration-300 hover:border-accent hover:-translate-y-0.5"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-25"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-mono text-xs text-zinc-400">{cap.label}</span>
+                <span className="border-accent bg-accent-soft rounded-full border px-3 py-1 font-mono text-[11px] font-semibold text-accent">
+                  {cap.metric}
+                </span>
+              </div>
+
+              <div className="mt-5 flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-accent transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-white">{cap.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">{cap.description}</p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/8 pt-4">
+                {cap.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
